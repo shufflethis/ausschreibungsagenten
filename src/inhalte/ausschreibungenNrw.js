@@ -78,6 +78,8 @@ export const ausschreibungenNrw = {
     querverweise: [
         { path: '/status', text: 'Live-Quellenstatus inkl. Landesportal NRW' },
         { path: '/bauauftraege-finden', text: 'Bauaufträge nach Gewerk und Region finden' },
+        { path: '/praequalifizierung-pq-vob-vol', text: 'Präqualifizierung (PQ-VOB & PQ-VOL) in NRW' },
+        { path: '/ausschreibungen-niedersachsen', text: 'Ausschreibungen Niedersachsen im Überblick' },
         { path: '/ausschreibungen-hessen', text: 'Ausschreibungen Hessen im Überblick' },
         { path: '/ausschreibungen-bayern', text: 'Ausschreibungen Bayern im Überblick' },
     ],

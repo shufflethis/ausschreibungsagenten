@@ -67,6 +67,7 @@ export const ausschreibungenSachsen = {
         { path: '/status', text: 'Live-Quellenstatus inkl. Landesportal Sachsen' },
         { path: '/foerder-und-auftrags-planer', text: 'Auftrags- & Förder-Planer 2027 für Sachsen' },
         { path: '/ausschreibungen-brandenburg', text: 'Ausschreibungen Brandenburg im Überblick' },
+        { path: '/ausschreibungen-bayern', text: 'Ausschreibungen Bayern im Überblick' },
         { path: '/gaeb-viewer', text: 'Kostenloser GAEB-Viewer für Bau & TGA' },
     ],
 }

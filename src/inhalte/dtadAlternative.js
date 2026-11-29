@@ -81,6 +81,7 @@ export const dtadAlternative = {
     querverweise: [
         { path: '/beste-software-automatische-ausschreibungssuche', text: 'Beste Software für automatische Ausschreibungssuche nach Use Case' },
         { path: '/preise', text: 'Offene Preise, API-Limits und kostenfreie Pilotphase' },
+        { path: '/vergabe24-alternative', text: 'Vergabe24 Alternative im Vergleich' },
         { path: '/vergabepilot-alternative', text: 'Vergabepilot Alternative im Detailvergleich' },
         { path: '/status', text: 'Quellenstatus aller 18 produktiven Vergabequellen' },
     ],

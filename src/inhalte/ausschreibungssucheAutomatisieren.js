@@ -90,6 +90,7 @@ export const ausschreibungssucheAutomatisieren = {
     querverweise: [
         { path: '/semantische-suche-ausschreibungen', text: 'Warum reine Stichwortsuche an Vergabesprache scheitert' },
         { path: '/ki-angebot-ausschreibung', text: 'Was KI beim Angebot wirklich leisten kann' },
+        { path: '/ausschreibungen-marketing', text: 'Ausschreibungen Marketing, PR & Digital-Agenturen' },
         { path: '/status', text: 'Quellenstatus: welche Portale wann zuletzt abgefragt wurden' },
     ],
 }

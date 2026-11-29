@@ -16,7 +16,7 @@ import Seo from './Seo'
 // 6. Handlungsaufforderung auf das Pilot-Formular, mit Seitenkontext.
 // 7. Querverweise auf verwandte Seiten.
 
-const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]+)\)/g
+const INLINE_FORMAT = /\[([^\]]+)\]\((\/[^)\s]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g
 
 function formatDatum(iso) {
     if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null
@@ -28,26 +28,32 @@ function formatDatum(iso) {
     }).format(new Date(Date.UTC(jahr, monat - 1, tag)))
 }
 
-// Verwandelt interne Inline-Links der Form "[Linktext](/pfad)" in React-Router-
-// Links ohne HTML-Injection. Externe URLs werden bewusst nicht geparst.
+// Verwandelt interne Inline-Links ("[Linktext](/pfad)"), "**Fett**" und "`Code`"
+// sicher in React-Elemente ohne HTML-Injection. Externe URLs werden bewusst nicht geparst.
 export function renderTextMitLinks(text) {
-    if (!text || !text.includes('](')) return text
+    if (!text || (!text.includes('](') && !text.includes('**') && !text.includes('`'))) return text
     const teile = []
     let letzterIndex = 0
-    for (const treffer of text.matchAll(INLINE_LINK)) {
-        const [voll, label, ziel] = treffer
+    for (const treffer of text.matchAll(INLINE_FORMAT)) {
+        const [voll, label, ziel, fett, code] = treffer
         if (treffer.index > letzterIndex) {
             teile.push(text.slice(letzterIndex, treffer.index))
         }
-        teile.push(
-            <Link
-                key={`${treffer.index}-${ziel}`}
-                to={ziel}
-                onClick={() => trackEvent('Querverweis-Geklickt', { ziel, ort: 'inline' })}
-            >
-                {label}
-            </Link>,
-        )
+        if (label && ziel) {
+            teile.push(
+                <Link
+                    key={`${treffer.index}-${ziel}`}
+                    to={ziel}
+                    onClick={() => trackEvent('Querverweis-Geklickt', { ziel, ort: 'inline' })}
+                >
+                    {label}
+                </Link>,
+            )
+        } else if (fett) {
+            teile.push(<strong key={`${treffer.index}-b`}>{fett}</strong>)
+        } else if (code) {
+            teile.push(<code key={`${treffer.index}-c`}>{code}</code>)
+        }
         letzterIndex = treffer.index + voll.length
     }
     if (letzterIndex === 0) return text
@@ -113,7 +119,7 @@ export default function InhaltsSeite({ seite }) {
                         </p>
                     ) : null}
 
-                    <p className="inhalt__direktantwort">{seite.direktantwort}</p>
+                    <p className="inhalt__direktantwort">{renderTextMitLinks(seite.direktantwort)}</p>
 
                     {seite.fakten ? (
                         <div className="inhalt__fakten">
@@ -130,7 +136,11 @@ export default function InhaltsSeite({ seite }) {
                                         {seite.fakten.zeilen.map((zeile) => (
                                             <tr key={zeile.join('|')}>
                                                 {zeile.map((zelle, i) =>
-                                                    i === 0 ? <th key={zelle} scope="row">{zelle}</th> : <td key={zelle}>{zelle}</td>,
+                                                    i === 0 ? (
+                                                        <th key={zelle} scope="row">{renderTextMitLinks(zelle)}</th>
+                                                    ) : (
+                                                        <td key={zelle}>{renderTextMitLinks(zelle)}</td>
+                                                    ),
                                                 )}
                                             </tr>
                                         ))}

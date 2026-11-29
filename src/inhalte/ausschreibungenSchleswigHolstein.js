@@ -70,6 +70,7 @@ export const ausschreibungenSchleswigHolstein = {
     querverweise: [
         { path: '/foerder-und-auftrags-planer', text: 'DKU-Zuschuss & Aufträge im Planer 2027 prüfen' },
         { path: '/ausschreibungen-hamburg', text: 'Ausschreibungen Hamburg im Überblick' },
+        { path: '/ausschreibungen-niedersachsen', text: 'Ausschreibungen Niedersachsen im Überblick' },
         { path: '/foerdermittel-kalender-2027', text: 'Fördermittel-Kalender 2027 (Frist 30.06.2027)' },
         { path: '/foerderung-ki-hardware-investitionsbooster', text: 'KI-Hardware & Investitionsbooster 2026/2027' },
     ],

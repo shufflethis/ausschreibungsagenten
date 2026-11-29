@@ -113,6 +113,7 @@ export const bauauftraegeFinden = {
         'Wir richten ein Suchprofil für Ihre Gewerke, Regionen und Auftragsgrößen ein und zeigen Ihnen die ersten Bauaufträge mit Begründung.',
     querverweise: [
         { path: '/ausschreibungssuche-automatisieren', text: 'Wie die automatisierte Ausschreibungssuche funktioniert' },
+        { path: '/praequalifizierung-pq-vob-vol', text: 'Präqualifizierung (PQ-VOB, PQ-VOL & ULV) im Bauwesen' },
         { path: '/status', text: 'Quellenstatus aller angebundenen Portale' },
         { path: '/zahlen', text: 'Vergabemarkt Deutschland in Zahlen' },
     ],

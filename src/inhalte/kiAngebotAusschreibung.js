@@ -91,6 +91,7 @@ export const kiAngebotAusschreibung = {
     querverweise: [
         { path: '/ausschreibungssuche-automatisieren', text: 'Wie die Suche nach passenden Verfahren automatisiert wird' },
         { path: '/semantische-suche-ausschreibungen', text: 'Warum wir nicht auf semantische Vektorsuche setzen' },
+        { path: '/ausschreibungen-marketing', text: 'Ausschreibungen Marketing, PR & Digital-Agenturen' },
         { path: '/entwickler', text: 'Agent API, A2A und MCP für eigene Anbindungen' },
     ],
 }

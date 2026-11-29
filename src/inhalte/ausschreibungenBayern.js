@@ -77,6 +77,7 @@ export const ausschreibungenBayern = {
     querverweise: [
         { path: '/status', text: 'Live-Quellenstatus inkl. Landesportal Bayern' },
         { path: '/ausschreibungen-baden-wuerttemberg', text: 'Ausschreibungen Baden-Württemberg' },
+        { path: '/ausschreibungen-sachsen', text: 'Ausschreibungen Sachsen im Überblick' },
         { path: '/bauauftraege-finden', text: 'Bauaufträge nach Gewerk und Region' },
         { path: '/gaeb-viewer', text: 'Kostenloser GAEB-Viewer (X83/X84)' },
     ],

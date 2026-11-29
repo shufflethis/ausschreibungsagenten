@@ -30,4 +30,3 @@ User-agent: Bytespider
 Disallow: /
 
 Sitemap: https://www.ausschreibungsagenten.de/sitemap.xml
-Schemamap: https://www.ausschreibungsagenten.de/schema-map.xml

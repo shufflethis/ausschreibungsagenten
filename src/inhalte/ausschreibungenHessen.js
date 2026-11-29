@@ -78,6 +78,7 @@ export const ausschreibungenHessen = {
         { path: '/status', text: 'Live-Quellenstatus inkl. Landesportal Hessen' },
         { path: '/ausschreibungen-nrw', text: 'Ausschreibungen Nordrhein-Westfalen' },
         { path: '/ausschreibungen-baden-wuerttemberg', text: 'Ausschreibungen Baden-Württemberg' },
+        { path: '/ausschreibungen-saarland', text: 'Ausschreibungen Saarland & Großregion' },
         { path: '/cpv-code-suche', text: 'CPV-Code-Suche nach Gewerk' },
     ],
 }

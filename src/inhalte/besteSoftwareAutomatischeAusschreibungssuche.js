@@ -112,6 +112,8 @@ export const besteSoftwareAutomatischeAusschreibungssuche = {
         { path: '/preise', text: 'Preise, API-Limits und kostenfreie Pilotphase im Detail' },
         { path: '/vergabepilot-alternative', text: 'Vergabepilot Alternative im Detailvergleich' },
         { path: '/ausschreibungssuche-automatisieren', text: 'Leitfaden: Ausschreibungssuche automatisieren' },
+        { path: '/ausschreibungen-marketing', text: 'Ausschreibungen Marketing, PR & Digital-Agenturen' },
+        { path: '/evb-it-vertrag', text: 'EVB-IT-Verträge bei IT-Ausschreibungen prüfen' },
         { path: '/status', text: 'Quellenstatus aller 18 angebundenen Portale' },
     ],
 }

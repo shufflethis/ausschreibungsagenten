@@ -137,6 +137,14 @@ export default function CpvSuche() {
                     </div>
 
                     <p style={{ marginTop: '1.5rem', color: 'var(--text-secondary)' }}>
+                        Branchen-Leitfäden mit typischen CPV-Gruppen:{' '}
+                        <Link to="/bauauftraege-finden">Bauaufträge (CPV 45)</Link> ·{' '}
+                        <Link to="/ausschreibungen-elektro-shk">Elektro &amp; SHK (CPV 453)</Link> ·{' '}
+                        <Link to="/ausschreibungen-architektur">Architektur &amp; Ingenieure (CPV 71)</Link> ·{' '}
+                        <Link to="/ausschreibungen-it">IT &amp; Software (CPV 72/48)</Link> ·{' '}
+                        <Link to="/ausschreibungen-marketing">Marketing &amp; PR (CPV 79)</Link>.
+                    </p>
+                    <p style={{ marginTop: '0.75rem', color: 'var(--text-secondary)' }}>
                         Die 20 am häufigsten ausgeschriebenen CPV-Abteilungen in Deutschland (88.817 EU-Verfahren)
                         stehen unter <Link to="/zahlen">Vergabemarkt Deutschland in Zahlen</Link>. Weitere
                         kostenlose Werkzeuge: <Link to="/gaeb-viewer">GAEB-Viewer (X83/X84)</Link> und{' '}

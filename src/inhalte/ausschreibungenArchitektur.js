@@ -78,6 +78,7 @@ export const ausschreibungenArchitektur = {
     querverweise: [
         { path: '/cpv-code-suche', text: 'CPV-Code-Suche für CPV 71 (Architektur & Ingenieurbüros)' },
         { path: '/eu-schwellenwerte', text: 'EU-Schwellenwerte 2026/2027 prüfen' },
+        { path: '/praequalifizierung-pq-vob-vol', text: 'Präqualifizierung & Eignungsnachweise (PQ-VOL/ULV)' },
         { path: '/zahlen', text: 'Vergabemarkt Deutschland in Zahlen (CPV 71 auf Platz 2)' },
         { path: '/bauauftraege-finden', text: 'Bauaufträge nach Gewerk und Region' },
     ],

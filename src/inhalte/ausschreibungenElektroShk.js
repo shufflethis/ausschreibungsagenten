@@ -76,6 +76,7 @@ export const ausschreibungenElektroShk = {
         'Wir richten CPV 453, Ihren Einsatzradius, Ausschlusswörter und Mindestvorlauf kostenfrei im Pilot ein – damit nur passende Fachlose in Ihrem Postfach landen.',
     querverweise: [
         { path: '/bauauftraege-finden', text: 'Bauaufträge finden: alle CPV-Gewerke im Überblick' },
+        { path: '/praequalifizierung-pq-vob-vol', text: 'Präqualifizierung (PQ-VOB) für Handwerk & TGA' },
         { path: '/gaeb-viewer', text: 'Kostenloser GAEB-Viewer (X83/X84) im Browser' },
         { path: '/cpv-code-suche', text: 'CPV-Code-Suche für Handwerk und TGA' },
         { path: '/ibau-alternative', text: 'ibau Alternative für öffentliche Bauaufträge' },

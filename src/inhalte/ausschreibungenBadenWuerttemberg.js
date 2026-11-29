@@ -78,6 +78,7 @@ export const ausschreibungenBadenWuerttemberg = {
         { path: '/status', text: 'Live-Quellenstatus inkl. beider BW-Portale' },
         { path: '/ausschreibungen-bayern', text: 'Ausschreibungen Bayern im Überblick' },
         { path: '/ausschreibungen-hessen', text: 'Ausschreibungen Hessen im Überblick' },
+        { path: '/ausschreibungen-saarland', text: 'Ausschreibungen Saarland & Großregion' },
         { path: '/bauauftraege-finden', text: 'Bauaufträge nach Gewerk und Region' },
     ],
 }

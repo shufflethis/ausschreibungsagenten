@@ -77,7 +77,9 @@ export const ausschreibungenBerlin = {
         'Wir kombinieren Ihre CPV-Codes, Leistungen und Ausschlüsse für Berlin (optional inkl. Brandenburg) und zeigen Ihnen aktuelle Verfahren aus Bund, Land und EU mit Begründung.',
     querverweise: [
         { path: '/status', text: 'Live-Quellenstatus aller 18 Vergabequellen' },
+        { path: '/ausschreibungen-brandenburg', text: 'Ausschreibungen Brandenburg im Überblick' },
         { path: '/ausschreibungen-it', text: 'IT- & Software-Ausschreibungen (CPV 72 & 48)' },
+        { path: '/evb-it-vertrag', text: 'EVB-IT-Verträge bei IT-Ausschreibungen prüfen' },
         { path: '/ausschreibungen-marketing', text: 'Marketing-, PR- & Agentur-Ausschreibungen' },
         { path: '/eu-schwellenwerte', text: 'EU-Schwellenwerte 2026/2027 prüfen' },
     ],

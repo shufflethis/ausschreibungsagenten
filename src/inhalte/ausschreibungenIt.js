@@ -77,6 +77,7 @@ export const ausschreibungenIt = {
         'Wir kombinieren Ihre CPV-Codes (72/48), Wunsch-Technologien und Ausschlusswörter (z. B. reine Hardware-Lieferung) und liefern Ihnen aktuelle IT-Treffer mit Begründung.',
     querverweise: [
         { path: '/cpv-code-suche', text: 'CPV-Code-Suche für IT, Software und Cloud' },
+        { path: '/evb-it-vertrag', text: 'EVB-IT Vertrag Checkliste für IT-Bieter' },
         { path: '/eu-schwellenwerte', text: 'EU-Schwellenwerte 2026/2027 prüfen' },
         { path: '/entwickler', text: 'REST-API, MCP-Server und Free API-Key' },
         { path: '/zahlen', text: 'Vergabemarkt Deutschland in Zahlen & Eignungsquoten' },

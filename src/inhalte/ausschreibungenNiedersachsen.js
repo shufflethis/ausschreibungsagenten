@@ -66,6 +66,7 @@ export const ausschreibungenNiedersachsen = {
     querverweise: [
         { path: '/foerder-und-auftrags-planer', text: 'Auftrags- & Förder-Planer 2027 für Niedersachsen' },
         { path: '/ausschreibungen-hamburg', text: 'Ausschreibungen Hamburg im Überblick' },
+        { path: '/ausschreibungen-schleswig-holstein', text: 'Ausschreibungen Schleswig-Holstein im Überblick' },
         { path: '/ausschreibungen-nrw', text: 'Ausschreibungen NRW im Überblick' },
         { path: '/status', text: 'Live-Quellenstatus aller 18 Vergabequellen' },
     ],

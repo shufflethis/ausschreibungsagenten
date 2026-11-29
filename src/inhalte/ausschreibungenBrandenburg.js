@@ -65,6 +65,7 @@ export const ausschreibungenBrandenburg = {
     querverweise: [
         { path: '/foerder-und-auftrags-planer', text: 'BIG-Digital & Auftrags-Planer 2027 für Brandenburg' },
         { path: '/ausschreibungen-berlin', text: 'Ausschreibungen Berlin im Überblick' },
+        { path: '/ausschreibungen-sachsen', text: 'Ausschreibungen Sachsen im Überblick' },
         { path: '/foerdermittel-kalender-2027', text: 'Fördermittel-Kalender 2027 (inkl. 30.06.2027 Frist)' },
         { path: '/bafa-foerderung-2027', text: 'BAFA 80 %-Förderung in Brandenburg' },
     ],

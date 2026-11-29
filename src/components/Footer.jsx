@@ -24,13 +24,13 @@ const SPALTEN = [
         titel: 'Wissen & Tools',
         eintraege: [
             { zu: '/foerder-und-auftrags-planer', text: 'Auftrags- & Förder-Planer 2027' },
-            { zu: '/ki-foerderung-unternehmen', text: 'KI-Förderung 2026/2027' },
-            { zu: '/foerdermittel-kalender-2027', text: 'Fördermittel-Kalender 2027' },
             { zu: '/gaeb-viewer', text: 'GAEB-Viewer (X83/X84)' },
             { zu: '/cpv-code-suche', text: 'CPV-Code-Suche' },
             { zu: '/eu-schwellenwerte', text: 'EU-Schwellenwerte 2026/27' },
             { zu: '/ausschreibungssuche-automatisieren', text: 'Suche automatisieren' },
             { zu: '/bauauftraege-finden', text: 'Bauaufträge nach Gewerk' },
+            { zu: '/ki-angebot-ausschreibung', text: 'KI und Angebot' },
+            { zu: '/semantische-suche-ausschreibungen', text: 'Semantische Suche' },
         ],
     },
     {

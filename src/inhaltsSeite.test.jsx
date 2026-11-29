@@ -109,15 +109,24 @@ describe('Schablone fuer Inhaltsseiten', () => {
         expect(() => zeige({ ...SEITE, direktantwort: '' })).toThrow(/Direktantwort/)
     })
 
-    it('verwandelt interne Inline-Links im Fliesstext in echte Links', () => {
-        zeige({
+    it('verwandelt interne Inline-Links, Fett- und Code-Auszeichnungen ohne rohes Markdown', () => {
+        const { container } = zeige({
             ...SEITE,
             abschnitte: [
-                { titel: 'Quellen', absaetze: ['Alle Details stehen im [Quellenstatus](/status) und unter [Preise](/preise).'] },
+                {
+                    titel: 'Quellen',
+                    absaetze: [
+                        'Alle Details zu **Bayern** stehen auf `vergabe.bayern.de`, im [Quellenstatus](/status) und unter [Preise](/preise).',
+                    ],
+                },
             ],
         })
         expect(screen.getByRole('link', { name: 'Quellenstatus' })).toHaveAttribute('href', '/status')
         expect(screen.getByRole('link', { name: 'Preise' })).toHaveAttribute('href', '/preise')
+        expect(container.querySelector('strong')).toHaveTextContent('Bayern')
+        expect(container.querySelector('code')).toHaveTextContent('vergabe.bayern.de')
+        expect(container.textContent).not.toContain('**')
+        expect(container.textContent).not.toContain('`')
     })
 
     it('zeigt auf Artikel-Routen eine sichtbare Autoren-Byline mit Aktualisierungsdatum', () => {

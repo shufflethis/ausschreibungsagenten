@@ -331,6 +331,12 @@ describe('Agent-Readiness machine contracts', () => {
         expect(footer).not.toMatch(/<img[^>]+https:\/\//)
     })
 
+    it('keeps robots.txt valid without unknown directives', async () => {
+        const robots = await text('public/robots.txt')
+        expect(robots).toContain('Sitemap: https://www.ausschreibungsagenten.de/sitemap.xml')
+        expect(robots).not.toMatch(/^Schemamap:/im)
+    })
+
     // Der fruehere Inline-Stub in index.html registrierte sein Werkzeug
     // beim Parsen des Dokuments, also vor der Hydrierung, und ohne Bezug
     // zum sichtbaren Zustand. Die Registrierung gehoert in die Komponente,

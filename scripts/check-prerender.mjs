@@ -69,6 +69,10 @@ for (const route of prerenderRoutes) {
         )
     }
 
+    if (/\*\*[^*]+\*\*/.test(text) || /`[^`\s]+`/.test(text) || /\[[^\]]+\]\(\/[^)\s]+\)/.test(text)) {
+        fehler.push(`${route.path}: rohes Markdown im sichtbaren HTML gefunden`)
+    }
+
     // Interne Verlinkung aus dem Hauptinhalt (<main>) zaehlen, damit keine
     // indexierbare Seite als verwaiste Orphan Page ausgeliefert wird.
     const haupt = inhalt.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? ''
@@ -84,6 +88,10 @@ for (const route of prerenderRoutes) {
 for (const [pfad, anzahl] of eingehendeLinks) {
     if (anzahl === 0) {
         fehler.push(`${pfad}: keine eingehenden internen Links aus <main> anderer Seiten (Orphan Page)`)
+    }
+    const route = indexableRoutes.find((r) => r.path === pfad)
+    if (route?.article && anzahl < 3) {
+        fehler.push(`${pfad}: Artikel-Seite hat nur ${anzahl} eingehende Links aus <main> anderer Seiten (mindestens 3)`)
     }
 }
 

@@ -474,7 +474,18 @@ export function Wissen() {
                             <Link to="/ausschreibungen-bayern">Bayern</Link> ·{' '}
                             <Link to="/ausschreibungen-baden-wuerttemberg">Baden-Württemberg</Link> ·{' '}
                             <Link to="/ausschreibungen-hessen">Hessen</Link> ·{' '}
-                            <Link to="/ausschreibungen-berlin">Berlin</Link>.
+                            <Link to="/ausschreibungen-berlin">Berlin</Link> ·{' '}
+                            <Link to="/ausschreibungen-niedersachsen">Niedersachsen</Link> ·{' '}
+                            <Link to="/ausschreibungen-hamburg">Hamburg</Link> ·{' '}
+                            <Link to="/ausschreibungen-brandenburg">Brandenburg</Link> ·{' '}
+                            <Link to="/ausschreibungen-sachsen">Sachsen</Link> ·{' '}
+                            <Link to="/ausschreibungen-schleswig-holstein">Schleswig-Holstein</Link> ·{' '}
+                            <Link to="/ausschreibungen-saarland">Saarland</Link>.
+                        </li>
+                        <li>
+                            Vergaberecht &amp; Praxis:{' '}
+                            <Link to="/praequalifizierung-pq-vob-vol">Präqualifizierung (PQ-VOB &amp; PQ-VOL)</Link> ·{' '}
+                            <Link to="/evb-it-vertrag">EVB-IT-Verträge bei IT-Ausschreibungen</Link>.
                         </li>
                     </ul>
                 </div>

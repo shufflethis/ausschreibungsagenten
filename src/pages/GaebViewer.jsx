@@ -25,6 +25,11 @@ const PHASEN = [
 
 const GAEB_FAQS = [
     {
+        frage: 'Wie kann ich eine GAEB-Datei kostenlos öffnen ohne AVA-Software?',
+        antwort:
+            'Wählen Sie oben Ihre X81-, X83-, X84- oder X86-Datei aus oder ziehen Sie sie in das Eingabefeld. Der Viewer öffnet GAEB DA XML sofort im Browser — kostenlos, ohne Registrierung und ohne Installation einer AVA-Software.',
+    },
+    {
         frage: 'Werden meine GAEB-Dateien auf einen Server hochgeladen?',
         antwort:
             'Nein. Der GAEB-Viewer liest Ihre X81-, X82-, X83-, X84- oder X86-Datei vollständig lokal im Browser. Es findet kein Upload statt, und weder Vergabeunterlagen noch Kalkulationspreise verlassen Ihr Gerät.',
@@ -281,7 +286,9 @@ export default function GaebViewer() {
 
                     <p style={{ marginTop: '1.5rem', color: 'var(--text-secondary)' }}>
                         Passende Bau-Ausschreibungen schon vor dem LV-Download finden? Nutzen Sie unseren{' '}
-                        <Link to="/bauauftraege-finden">Leitfaden für Bauaufträge nach Gewerk</Link>, die{' '}
+                        <Link to="/bauauftraege-finden">Leitfaden für Bauaufträge nach Gewerk</Link>, den{' '}
+                        <Link to="/ausschreibungen-elektro-shk">Branchen-Hub für Elektro, SHK &amp; TGA</Link>, die{' '}
+                        <Link to="/praequalifizierung-pq-vob-vol">Präqualifizierung (PQ-VOB &amp; PQ-VOL)</Link>, die{' '}
                         <Link to="/cpv-code-suche">CPV-Code-Suche</Link>, den{' '}
                         <Link to="/eu-schwellenwerte">EU-Schwellenwerte-Rechner 2026/2027</Link> oder testen
                         Sie die GAEB-Analyse direkt im{' '}
