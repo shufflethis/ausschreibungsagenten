@@ -65,6 +65,11 @@ const ORGANISATION = {
         addressLocality: 'Berlin',
         addressCountry: 'DE',
     },
+    founder: [
+        { '@id': `${SITE_ORIGIN}/ueber-uns#gorden-wuebbe` },
+        { '@id': `${SITE_ORIGIN}/ueber-uns#tobias-sander` },
+        { '@id': `${SITE_ORIGIN}/ueber-uns#thilo-jansen` },
+    ],
 }
 
 // Organization sagt, wer wir sind; Service sagt, was wir tun. Auswerter
@@ -97,33 +102,69 @@ const DIENST = {
     termsOfService: `${SITE_ORIGIN}/agb`,
 }
 
-// Gleicht die Autorenangaben auf geo-tool.com ab, damit Suchmaschinen und
-// KI-Systeme beide Profile als dieselbe Person zusammenfuehren. worksFor
-// nennt zuerst die Betreiberin dieser Seite, dann famefact.
+// Gleicht die Personen- und Autorenangaben über Ausschreibungsagenten.de,
+// Agentifizierung, geo-tool.com und famefact ab, damit Suchmaschinen und
+// KI-Systeme die Gründer eindeutig zuordnen. worksFor nennt zuerst die
+// Betreiberin dieser Seite.
 const GORDEN_WUEBBE = {
     '@type': 'Person',
     '@id': `${SITE_ORIGIN}/ueber-uns#gorden-wuebbe`,
     name: 'Gorden Wübbe',
     alternateName: 'Gorden Wuebbe',
-    jobTitle: ['Geschäftsführer Technologie & KI', 'AI Search Evangelist'],
+    jobTitle: ['Geschäftsführer Technologie & KI', 'CTO'],
     description:
-        'Geschäftsführer von Ausschreibungsagenten.de, Gründer von geo-tool.com und Mitgründer von famefact. '
-        + 'Misst, ob KI-Systeme wie ChatGPT, Perplexity und Google AI Mode Unternehmen empfehlen.',
+        'Geschäftsführer und CTO von Ausschreibungsagenten.de, Co-Founder von Agentifizierung, '
+        + 'Gründer von geo-tool.com und Mitgründer von famefact. Schwerpunkt: KI-Agenten, '
+        + 'MCP/API-Architektur, Vergabedaten-Pipelines und KI-Sichtbarkeit (GEO).',
     image: `${SITE_ORIGIN}/team/gorden-wuebbe.webp`,
-    url: `${SITE_ORIGIN}/ueber-uns`,
-    founder: { '@type': 'Organization', name: 'geo-tool', url: 'https://geo-tool.com' },
+    url: `${SITE_ORIGIN}/ueber-uns#gorden-wuebbe`,
     worksFor: [
         { '@id': `${SITE_ORIGIN}/#organisation` },
+        { '@type': 'Organization', name: 'Agentifizierung', url: 'https://www.agentifizierung.de' },
         { '@type': 'Organization', name: 'famefact', url: 'https://famefact.com' },
+        { '@type': 'Organization', name: 'geo-tool.com', url: 'https://geo-tool.com' },
     ],
     knowsAbout: [
-        'Generative Engine Optimization',
-        'AI Search',
-        'KI-Sichtbarkeit',
-        'Agentic Commerce',
         'Öffentliche Ausschreibungen',
+        'Vergabedaten (TED & eForms)',
+        'KI-Agenten',
+        'Model Context Protocol (MCP)',
+        'Generative Engine Optimization (GEO)',
+        'KI-Sichtbarkeit',
     ],
-    sameAs: ['https://www.linkedin.com/in/wuebbe', 'https://x.com/wuebbe', 'https://geo-tool.com'],
+    sameAs: ['https://www.linkedin.com/in/wuebbe', 'https://x.com/wuebbe'],
+}
+
+const TOBIAS_SANDER = {
+    '@type': 'Person',
+    '@id': `${SITE_ORIGIN}/ueber-uns#tobias-sander`,
+    name: 'Tobias Sander',
+    jobTitle: 'Geschäftsführer Strategie & Produkt',
+    description:
+        'Geschäftsführer von Ausschreibungsagenten.de und Co-Founder von Agentifizierung. '
+        + 'Verbindet Kundenbedarf, Produktentwicklung und Vergabeprozesse im Mittelstand.',
+    image: `${SITE_ORIGIN}/team/tobias-sander.webp`,
+    url: `${SITE_ORIGIN}/ueber-uns#tobias-sander`,
+    worksFor: [
+        { '@id': `${SITE_ORIGIN}/#organisation` },
+        { '@type': 'Organization', name: 'Agentifizierung', url: 'https://www.agentifizierung.de' },
+    ],
+}
+
+const THILO_JANSEN = {
+    '@type': 'Person',
+    '@id': `${SITE_ORIGIN}/ueber-uns#thilo-jansen`,
+    name: 'Thilo Jansen',
+    jobTitle: 'Geschäftsführer Qualität & Prozesse',
+    description:
+        'Geschäftsführer von Ausschreibungsagenten.de und Co-Founder von Agentifizierung. '
+        + 'Fokus auf nachvollziehbare Prüfprozesse, Qualitätssicherung und regulierte Arbeitsfelder.',
+    image: `${SITE_ORIGIN}/team/thilo-jansen.webp`,
+    url: `${SITE_ORIGIN}/ueber-uns#thilo-jansen`,
+    worksFor: [
+        { '@id': `${SITE_ORIGIN}/#organisation` },
+        { '@type': 'Organization', name: 'Agentifizierung', url: 'https://www.agentifizierung.de' },
+    ],
 }
 
 export default function StrukturierteDaten({ path, faq }) {
@@ -162,7 +203,7 @@ export default function StrukturierteDaten({ path, faq }) {
     }
 
     if (route.path === '/ueber-uns') {
-        graph.push(GORDEN_WUEBBE)
+        graph.push(GORDEN_WUEBBE, TOBIAS_SANDER, THILO_JANSEN)
     }
 
     if (route.article) {
@@ -175,9 +216,11 @@ export default function StrukturierteDaten({ path, faq }) {
             image: `${SITE_ORIGIN}${route.ogImage ?? '/og-image.png'}`,
             inLanguage: 'de-DE',
             author: {
+                '@type': 'Person',
                 '@id': `${SITE_ORIGIN}/ueber-uns#gorden-wuebbe`,
                 name: 'Gorden Wübbe',
                 url: `${SITE_ORIGIN}/ueber-uns#gorden-wuebbe`,
+                sameAs: ['https://www.linkedin.com/in/wuebbe', 'https://x.com/wuebbe'],
             },
             publisher: { '@id': `${SITE_ORIGIN}/#organisation` },
             mainEntityOfPage: { '@id': `${SITE_ORIGIN}${route.path}#seite` },

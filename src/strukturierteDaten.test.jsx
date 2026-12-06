@@ -49,6 +49,11 @@ describe('Strukturierte Daten', () => {
         const organisation = daten['@graph'].find((k) => k['@type'] === 'Organization')
         expect(organisation.legalName).toContain('Yawusa')
         expect(organisation.address.addressLocality).toBe('Berlin')
+        expect(organisation.founder.map((f) => f['@id'])).toEqual([
+            'https://www.ausschreibungsagenten.de/ueber-uns#gorden-wuebbe',
+            'https://www.ausschreibungsagenten.de/ueber-uns#tobias-sander',
+            'https://www.ausschreibungsagenten.de/ueber-uns#thilo-jansen',
+        ])
     })
 
     it('beschreibt die Entitaet, nicht nur ihren Namen', () => {
@@ -70,11 +75,19 @@ describe('Strukturierte Daten', () => {
         expect(jsonLd('/entwickler')['@graph'].some((k) => k['@type'] === 'Service')).toBe(false)
     })
 
-    it('fuehrt Gorden Wuebbe nur auf der Ueber-uns-Seite mit seinen Profilen', () => {
-        const person = jsonLd('/ueber-uns')['@graph'].find((k) => k['@type'] === 'Person')
-        expect(person.name).toBe('Gorden Wübbe')
-        expect(person.sameAs).toContain('https://www.linkedin.com/in/wuebbe')
-        expect(person.worksFor[0]['@id']).toBe('https://www.ausschreibungsagenten.de/#organisation')
+    it('fuehrt alle drei Gruender auf der Ueber-uns-Seite und bereinigt Gorden Wuebbes Person-Schema', () => {
+        const personen = jsonLd('/ueber-uns')['@graph'].filter((k) => k['@type'] === 'Person')
+        expect(personen.map((p) => p.name)).toEqual(['Gorden Wübbe', 'Tobias Sander', 'Thilo Jansen'])
+        const gorden = personen[0]
+        expect(gorden.founder).toBeUndefined()
+        expect(gorden.url).toBe('https://www.ausschreibungsagenten.de/ueber-uns#gorden-wuebbe')
+        expect(gorden.sameAs).toEqual(['https://www.linkedin.com/in/wuebbe', 'https://x.com/wuebbe'])
+        expect(gorden.worksFor[0]['@id']).toBe('https://www.ausschreibungsagenten.de/#organisation')
+        expect(gorden.worksFor.map((w) => w.name).filter(Boolean)).toEqual([
+            'Agentifizierung',
+            'famefact',
+            'geo-tool.com',
+        ])
         expect(jsonLd('/')['@graph'].some((k) => k['@type'] === 'Person')).toBe(false)
     })
 
@@ -90,7 +103,9 @@ describe('Strukturierte Daten', () => {
     it('zeichnet Fachartikel mit Autor, Bild, Erscheinungs- und Aenderungsdatum als Article aus', () => {
         const artikel = jsonLd('/bauauftraege-finden')['@graph'].find((k) => k['@type'] === 'Article')
         expect(artikel.headline).toContain('Bauaufträge finden')
+        expect(artikel.author['@type']).toBe('Person')
         expect(artikel.author.name).toBe('Gorden Wübbe')
+        expect(artikel.author.sameAs).toEqual(['https://www.linkedin.com/in/wuebbe', 'https://x.com/wuebbe'])
         expect(artikel.datePublished).toBe('2026-11-05')
         expect(artikel.dateModified).toBe('2026-11-22')
         expect(artikel.image).toContain('https://www.ausschreibungsagenten.de/')

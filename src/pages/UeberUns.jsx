@@ -6,15 +6,26 @@ const team = [
         id: 'gorden-wuebbe',
         name: 'Gorden Wübbe',
         role: 'Geschäftsführer · Technologie & KI',
-        description: 'Gorden verantwortet die technische Plattform hinter Ausschreibungsagenten.de: Datenquellen, Matching, sichere Infrastruktur und die Automatisierung vom Fund bis zur nächsten Aktion.',
+        description:
+            'Gorden verantwortet als CTO die technische Plattform hinter Ausschreibungsagenten.de: 18 Vergabequellen, erklärbares Matching, REST-, MCP- und A2A-Schnittstellen sowie den Betrieb in der Europäischen Union.',
         longDescription:
-            'Er baut und betreibt die Anbindung der 18 öffentlichen Quellen – von TED über service.bund.de und den Datenservice Öffentlicher Einkauf bis zu den Landesportalen – und legt dabei Wert auf nachvollziehbare Datenpfade: Jede Bekanntmachung bleibt mit Originalquelle, Abrufzeitpunkt und Match-Begründung rekonstruierbar. Datenverarbeitung und KI-Modelle laufen bewusst in der Europäischen Union.',
-        bio: 'Als Mitgründer der Berliner Agentur famefact baut er seit 2011 Marketing-Tools. Mit geo-tool.com hat er eines der ersten GEO-Tools im deutschsprachigen Raum gegründet: Es misst, ob KI-Systeme wie ChatGPT, Perplexity, Gemini und Google AI Mode ein Unternehmen empfehlen. Ehemann. Vater von drei Kindern. Slowmad.',
+            'Er baut Datenpipelines mit nachvollziehbaren Pfaden – jede Bekanntmachung bleibt mit Originalquelle, Abrufzeitpunkt und Match-Begründung rekonstruierbar – und wertet TED- und eForms-Korpora für unsere Marktanalysen aus. Als Co-Founder von Agentifizierung, Gründer von geo-tool.com und Mitgründer von famefact (seit 2011) verbindet er KI-Agenten-Architektur mit KI-Sichtbarkeit (GEO).',
         image: '/team/gorden-wuebbe.webp',
         width: 1024,
         height: 1536,
         accent: 'cyan',
-        focus: ['Quellenanbindung & Datenpipeline', 'Matching-Logik & Firmen-Fit', 'Infrastruktur in der EU'],
+        focus: [
+            'Quellenanbindung, TED- & eForms-Datenpipelines',
+            'KI-Agenten, MCP- & API-Architektur',
+            'Matching-Logik & EU-Infrastruktur',
+        ],
+        links: [
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wuebbe', me: true },
+            { label: 'X', href: 'https://x.com/wuebbe', me: true },
+            { label: 'Agentifizierung', href: 'https://www.agentifizierung.de/' },
+            { label: 'geo-tool.com', href: 'https://geo-tool.com' },
+            { label: 'famefact', href: 'https://famefact.com' },
+        ],
     },
     {
         id: 'tobias-sander',
@@ -90,7 +101,7 @@ export default function UeberUns() {
                 <img
                     className="hero-foto"
                     src="/hero/team-ausschreibungsagenten-im-austausch.webp"
-                    alt="Das Team hinter Ausschreibungsagenten.de im persönlichen Austausch"
+                    alt="Persönlicher Austausch zur öffentlichen Ausschreibungssuche"
                     width={1920}
                     height={1280}
                     fetchPriority="high"
@@ -168,7 +179,6 @@ export default function UeberUns() {
                                     <h3>{member.name}</h3>
                                     <p>{member.description}</p>
                                     {member.longDescription && <p>{member.longDescription}</p>}
-                                    {member.bio && <p>{member.bio}</p>}
                                     {member.focus && (
                                         <ul className="team-card__focus">
                                             {member.focus.map((punkt) => (
@@ -176,6 +186,20 @@ export default function UeberUns() {
                                             ))}
                                         </ul>
                                     )}
+                                    {member.links?.length ? (
+                                        <div className="team-card__links" aria-label={`Profile von ${member.name}`}>
+                                            {member.links.map((link) => (
+                                                <a
+                                                    key={link.href}
+                                                    href={link.href}
+                                                    target="_blank"
+                                                    rel={link.me ? 'noopener noreferrer me' : 'noopener noreferrer'}
+                                                >
+                                                    {link.label} ↗
+                                                </a>
+                                            ))}
+                                        </div>
+                                    ) : null}
                                 </div>
                             </article>
                         ))}

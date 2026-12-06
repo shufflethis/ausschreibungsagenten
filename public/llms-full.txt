@@ -8,7 +8,9 @@ Nicht Produktives ist ausdrücklich als „im Ausbau" oder „geplant" gekennzei
 Ausschreibungsagenten.de ist eine deutsche Pilotplattform der Yawusa UG
 (haftungsbeschränkt) (Schliemannstraße 23, 10437 Berlin) zum Finden und nachvollziehbaren
 Filtern öffentlicher Ausschreibungen (Vergabeverfahren) für Unternehmen — insbesondere
-Handwerk, Bau, IT, Marketing und Beratung.
+Handwerk, Bau, IT, Marketing und Beratung. Hinter der Plattform steht das Gründerteam von
+Agentifizierung (https://www.agentifizierung.de) mit den Geschäftsführern Gorden Wübbe
+(Technologie & KI / CTO), Tobias Sander (Strategie & Produkt) und Thilo Jansen (Qualität & Prozesse).
 
 ## Datenquellen (18 Live-Quellen, produktiv gepollt)
 

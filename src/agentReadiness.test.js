@@ -184,6 +184,7 @@ describe('Agent-Readiness machine contracts', () => {
         expect(gesammelt.body).toContain('# Ausschreibungsagenten.de')
         expect(gesammelt.body).toContain('Authorization: Bearer')
         expect(gesammelt.body).toContain('149 EUR/Monat')
+        expect(gesammelt.body).toContain('Gorden Wübbe')
         expect(gesammelt.body).not.toContain('X-API-Key')
 
         // Keine doppelten Schluessel im YAML-Vorspann (strikte YAML-Parser brechen ab).
@@ -312,7 +313,9 @@ describe('Agent-Readiness machine contracts', () => {
         expect(llms.match(/\]\(https:\/\//g).length).toBeGreaterThanOrEqual(20)
         expect(llms.length).toBeLessThan(30000)
         expect(llms).toMatch(/Pilotphase aktuell kostenfrei/i)
+        expect(llms).toContain('Gorden Wübbe')
         expect(llmsFull).toMatch(/Pilotphase:\s*\*\*0 EUR/i)
+        expect(llmsFull).toContain('Gorden Wübbe')
         expect(llmsFull).not.toMatch(/agentleads\./)
         expect(await text('public/pricing.md')).toMatch(/0 EUR \(free during the pilot\)/i)
         // /mcp/open-data liefert live 6 Quellen inkl. SAM.gov; Doku darf nicht bei 5 haengenbleiben.
