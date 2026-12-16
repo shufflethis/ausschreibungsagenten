@@ -10,6 +10,7 @@ const inhalt = (name) => ({ datei: 'Inhaltsseiten', name })
 export const seitenDateien = {
     LandingPage: { datei: 'LandingPage' },
     Preise: { datei: 'Preise' },
+    Faq: { datei: 'Faq' },
     UeberUns: { datei: 'UeberUns' },
     Entwickler: { datei: 'Entwickler' },
     Status: { datei: 'Status' },

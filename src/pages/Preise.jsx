@@ -200,6 +200,9 @@ export default function Preise() {
                             </details>
                         ))}
                     </div>
+                    <p style={{ marginTop: '1.5rem', color: 'var(--text-secondary)', fontSize: 'var(--font-size-sm)' }}>
+                        <Link to="/faq">Alle häufigen Fragen zu Plattform, Quellen, EU-Datenschutz, Tarifen und Abgrenzung →</Link>
+                    </p>
                 </div>
             </section>
         </>

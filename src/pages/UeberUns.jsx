@@ -254,6 +254,9 @@ export default function UeberUns() {
                             </details>
                         ))}
                     </div>
+                    <p style={{ marginTop: '1.5rem', color: 'var(--text-secondary)', fontSize: 'var(--font-size-sm)' }}>
+                        <Link to="/faq">Alle häufigen Fragen zu Plattform, 18 Live-Quellen, EU-Datenschutz und Preisen →</Link>
+                    </p>
                 </div>
             </section>
         </div>

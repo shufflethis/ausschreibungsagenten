@@ -104,6 +104,11 @@ Agent API sind Bestandteil der bezahlten Tarife nach Pilotfreigabe.
 
 Pilotzugänge werden nach Prüfung ausschließlich per Magic Link freigegeben.
 
+## Häufige Fragen (FAQ)
+
+Dedizierte, vollständig im HTML vorgerenderte FAQ-Übersicht (Positionierung, Eignung, 18 Live-Quellen, Matching, EU-Datenschutz mit Mistral AI, Pilotphase/Preise und Abgrenzung):
+https://www.ausschreibungsagenten.de/faq
+
 ## Verwandtes Projekt
 
 tender-agents.com (im Aufbau): internationale, agent-native EU-Ausweitung derselben Datenbasis.

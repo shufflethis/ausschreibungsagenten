@@ -120,8 +120,13 @@
             "permanent": true
         },
         {
-            "source": "/faq",
-            "destination": "/#faq",
+            "source": "/faqs",
+            "destination": "/faq",
+            "permanent": true
+        },
+        {
+            "source": "/haeufige-fragen",
+            "destination": "/faq",
             "permanent": true
         },
         {

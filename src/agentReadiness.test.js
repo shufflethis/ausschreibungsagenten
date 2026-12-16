@@ -236,7 +236,7 @@ describe('Agent-Readiness machine contracts', () => {
         // einer eigenen Datei; die Anker verteilen sich auf beide.
         const landingpage = (await text('src/pages/LandingPage.jsx')) + (await text('src/pages/landing/Abschnitte.jsx'))
 
-        for (const quelle of ['/funktionen', '/wie-es-funktioniert', '/faq', '/api']) {
+        for (const quelle of ['/funktionen', '/wie-es-funktioniert', '/api']) {
             const regel = config.redirects.find((r) => r.source === quelle)
             expect(regel, quelle).toBeTruthy()
             const anker = regel.destination.split('#')[1]
@@ -252,6 +252,14 @@ describe('Agent-Readiness machine contracts', () => {
         for (const quelle of ['/pricing', '/tarife']) {
             const regel = config.redirects.find((r) => r.source === quelle)
             expect(regel?.destination, quelle).toBe('/preise')
+        }
+
+        // /faq ist eine eigenstaendige vorgerenderte Route; /faqs und /haeufige-fragen
+        // leiten dauerhaft dorthin weiter statt auf ein Startseiten-Fragment.
+        expect(config.redirects.find((r) => r.source === '/faq')).toBeUndefined()
+        for (const quelle of ['/faqs', '/haeufige-fragen']) {
+            const regel = config.redirects.find((r) => r.source === quelle)
+            expect(regel?.destination, quelle).toBe('/faq')
         }
     })
 

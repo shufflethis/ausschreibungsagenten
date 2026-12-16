@@ -523,6 +523,10 @@ export function Faq() {
                         </div>
                     ))}
                 </div>
+
+                <p style={{ textAlign: 'center', marginTop: '2rem', color: 'var(--text-secondary)', fontSize: 'var(--font-size-sm)' }}>
+                    <Link to="/faq">Alle häufigen Fragen nach Themen geordnet (Quellen, EU-Datenschutz, Preise &amp; Abgrenzung) →</Link>
+                </p>
             </div>
         </section>
     )

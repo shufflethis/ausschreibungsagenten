@@ -17,7 +17,7 @@ const SPALTEN = [
             { href: '/#branchen', text: 'Branchen' },
             { href: '/#vergleich', text: 'Vergleich' },
             { zu: '/preise', text: 'Preise & Pilotphase' },
-            { href: '/#faq', text: 'FAQ' },
+            { zu: '/faq', text: 'FAQ' },
         ],
     },
     {

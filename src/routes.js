@@ -26,6 +26,16 @@ export const routes = [
         lastmod: '2026-11-22',
     },
     {
+        path: '/faq',
+        component: 'Faq',
+        title: 'Häufige Fragen (FAQ) | Ausschreibungsagenten.de',
+        description:
+            'Antworten zu Ausschreibungsagenten.de: 18 Live-Quellen, erklärbares Matching, Mistral AI (EU), DSGVO, kostenfreie Pilotphase, Preise, API/MCP & Abgrenzung.',
+        prerender: true,
+        index: true,
+        lastmod: '2026-12-16',
+    },
+    {
         path: '/ueber-uns',
         component: 'UeberUns',
         title: 'Über uns – Team aus Berlin | Ausschreibungsagenten.de',
