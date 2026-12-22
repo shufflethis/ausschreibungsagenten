@@ -167,6 +167,12 @@ const THILO_JANSEN = {
     ],
 }
 
+// FAQ-Antworten nutzen dieselbe Kurzschreibweise wie InhaltsSeite (Link, Fett,
+// Code). Im Schema soll der sichtbare Text stehen, nicht die Auszeichnung.
+function ohneMarkdown(text) {
+    return text.replace(/\[([^\]]+)\]\(\/[^)\s]+\)|\*\*([^*]+)\*\*|`([^`]+)`/g, (_, link, fett, code) => link ?? fett ?? code)
+}
+
 export default function StrukturierteDaten({ path, faq }) {
     const route = routeByPath(path)
     if (!route) throw new Error(`Kein Manifest-Eintrag fuer ${path}`)
@@ -270,7 +276,7 @@ export default function StrukturierteDaten({ path, faq }) {
             mainEntity: faq.map((eintrag) => ({
                 '@type': 'Question',
                 name: eintrag.frage,
-                acceptedAnswer: { '@type': 'Answer', text: eintrag.antwort },
+                acceptedAnswer: { '@type': 'Answer', text: ohneMarkdown(eintrag.antwort) },
             })),
         })
     }

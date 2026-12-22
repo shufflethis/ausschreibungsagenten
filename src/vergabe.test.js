@@ -6,6 +6,7 @@ import {
     fitGruende,
     gruendeBilanz,
     schwellenwertPruefung,
+    restzeit,
     tageBisFrist,
 } from './lib/vergabe'
 import { spracheErmitteln, STANDARDSPRACHE } from './lib/sprache'
@@ -54,6 +55,17 @@ describe('Fristen', () => {
         expect(tageBisFrist('2026-08-20T12:00:00.000Z', JETZT)).toBe(-8)
         expect(tageBisFrist(null, JETZT)).toBeNull()
         expect(tageBisFrist('kein Datum', JETZT)).toBeNull()
+    })
+
+    it('stuft die Restzeit auf der Trefferkarte ein', () => {
+        const in_ = (tage) => new Date(JETZT.getTime() + tage * 86400000 + 1000).toISOString()
+        expect(restzeit(in_(14), JETZT)).toEqual({ text: 'Noch 14 Tage', stufe: 'ok' })
+        expect(restzeit(in_(13), JETZT).stufe).toBe('knapp')
+        expect(restzeit(in_(3), JETZT).stufe).toBe('dringend')
+        expect(restzeit(in_(1), JETZT).text).toBe('Noch 1 Tag')
+        expect(restzeit(in_(0), JETZT)).toEqual({ text: 'Unter 24 Stunden', stufe: 'dringend' })
+        expect(restzeit(in_(-1), JETZT).stufe).toBe('vorbei')
+        expect(restzeit(null, JETZT).stufe).toBe('offen')
     })
 })
 

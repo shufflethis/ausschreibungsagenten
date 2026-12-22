@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { routeByPath } from '../routes'
 import { trackEvent } from '../lib/tracking'
@@ -66,6 +66,30 @@ function pflichtfeld(wert, name) {
         throw new Error(`Inhaltsseite ohne ${name}`)
     }
     return wert
+}
+
+function PromptBox({ name, text }) {
+    const [stand, setStand] = useState('')
+    async function kopieren() {
+        try {
+            await navigator.clipboard.writeText(text)
+            setStand('Kopiert')
+            trackEvent('Prompt-Kopiert', { name })
+        } catch {
+            // Ohne Freigabe der Zwischenablage bleibt der Text markierbar.
+            setStand('Bitte von Hand markieren')
+        }
+    }
+    return (
+        <div className="prompt-box">
+            <div className="prompt-box__kopf">
+                <h3>{name}</h3>
+                <button type="button" onClick={kopieren} aria-label={`${name} kopieren`}>Kopieren</button>
+                <span role="status">{stand}</span>
+            </div>
+            <pre>{text}</pre>
+        </div>
+    )
 }
 
 export default function InhaltsSeite({ seite }) {
@@ -164,6 +188,8 @@ export default function InhaltsSeite({ seite }) {
                                     ))}
                                 </ul>
                             ) : null}
+                            {abschnitt.prompts?.map((prompt) => <PromptBox key={prompt.name} {...prompt} />)}
+                            {abschnitt.hinweis ? <p>{renderTextMitLinks(abschnitt.hinweis)}</p> : null}
                             {abschnitt.links ? (
                                 <ul className="inhalt__liste">
                                     {abschnitt.links.map((link) => (

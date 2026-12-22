@@ -1,7 +1,7 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import InhaltsSeite from './components/InhaltsSeite'
 import { SsrKontext } from './components/SsrKontext'
 
@@ -46,6 +46,18 @@ function zeige(seite = SEITE) {
 }
 
 describe('Schablone fuer Inhaltsseiten', () => {
+    it('zeigt Prompts vollstaendig an und kopiert genau diesen Text', async () => {
+        const writeText = vi.fn().mockResolvedValue()
+        vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
+        const text = 'Zeile eins\n- Zeile „zwei“'
+        const { container } = zeige({ ...SEITE, abschnitte: [{ titel: 'Prompts', absaetze: ['Text.'], prompts: [{ name: 'Prompt 1', text }] }] })
+        expect(container.querySelector('pre').textContent).toBe(text)
+        fireEvent.click(screen.getByRole('button', { name: 'Prompt 1 kopieren' }))
+        expect(await screen.findByText('Kopiert')).toBeInTheDocument()
+        expect(writeText).toHaveBeenCalledWith(text)
+        vi.unstubAllGlobals()
+    })
+
     it('stellt die Direktantwort vor alle anderen Abschnitte', () => {
         const { container } = zeige()
         const text = container.textContent

@@ -11,6 +11,8 @@
 > Fokus: DACH; EU-weit, UK und US-Bundesbehörden per `country`-Parameter (z. B. DEU, AUT, GBR, USA).
 > Erklärbares Profil-Matching (CPV, Keywords, Ausschlüsse, Leistungsort, Auftragswert, Frist)
 > mit Einzelgründen statt Blackbox-KI. GAEB DA XML X83/X84 wird lesend strukturiert.
+> Im Kundenbereich liest ein KI-Agent Vergabeunterlagen und zieht Anforderungen und Nachweise heraus
+> (eigener API-Schlüssel nötig). Angebote schreibt oder versendet er nicht.
 
 Betreiberin: Yawusa UG (haftungsbeschränkt), Schliemannstraße 23, 10437 Berlin.
 Gründer & Geschäftsführer: Gorden Wübbe (Technologie & KI / CTO), Tobias Sander (Strategie & Produkt), Thilo Jansen (Qualität & Prozesse) — ein Service von Agentifizierung (https://www.agentifizierung.de).
@@ -98,9 +100,9 @@ Maßgeblich ist immer die verlinkte Originalbekanntmachung, nicht unsere Aufbere
 - [Live-Quellenstatus & EU-Abdeckung je Land](https://www.ausschreibungsagenten.de/status)
 - [Länderliste mit Tender-Zahlen (JSON)](https://www.ausschreibungsagenten.de/api/countries)
 - [Vergabemarkt Deutschland in Zahlen & Branchen-Statistik](https://www.ausschreibungsagenten.de/zahlen)
-- [Ausschreibungssuche automatisieren – Leitfaden](https://www.ausschreibungsagenten.de/ausschreibungssuche-automatisieren)
+- [Automatische Ausschreibungssuche: Leitfaden mit Prompt für Suchprofil und CPV-Codes](https://www.ausschreibungsagenten.de/ausschreibungssuche-automatisieren)
 - [Bauaufträge finden nach Gewerk und Region](https://www.ausschreibungsagenten.de/bauauftraege-finden)
-- [KI und Ausschreibungen: was beim Angebot wirklich hilft](https://www.ausschreibungsagenten.de/ki-angebot-ausschreibung)
+- [KI für Ausschreibungen: Unterlagen analysieren, drei Prompts, klare Grenzen](https://www.ausschreibungsagenten.de/ki-angebot-ausschreibung)
 - [Semantische Suche bei Ausschreibungen – Begriff und Grenzen](https://www.ausschreibungsagenten.de/semantische-suche-ausschreibungen)
 - [Beste Software für die automatische Ausschreibungssuche nach Use Case](https://www.ausschreibungsagenten.de/beste-software-automatische-ausschreibungssuche)
 - [Vergabepilot Alternative im Vergleich](https://www.ausschreibungsagenten.de/vergabepilot-alternative)

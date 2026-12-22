@@ -6,7 +6,7 @@ import Entscheidungskarte from '../components/Entscheidungskarte'
 import VideoAbschnitt from '../components/VideoAbschnitt'
 import { VIDEO_BESCHREIBUNG, VIDEO_TITEL, VIDEO_TRANSKRIPT } from '../data/videoTranskript'
 import { eintragAnlegen, MERKLISTE_GRENZE, merklisteLesen, merklisteSchreiben } from '../lib/merkliste'
-import { fitGruende, fristText, GEWERKE, gewerkParameter, gruendeBilanz, quellenUrl } from '../lib/vergabe'
+import { fitGruende, fristText, GEWERKE, gewerkParameter, gruendeBilanz, quellenUrl, restzeit } from '../lib/vergabe'
 import { neuerSuchauftrag, SUCHAUFTRAEGE_LIMIT, suchauftragLesen, suchauftragSchreiben, suchauftragVergleichen, suchkriterien, suchparameter } from '../lib/suchauftraege'
 import { spracheErmitteln, STANDARDSPRACHE } from '../lib/sprache'
 import { tafelTexte } from '../lib/tafelTexte'
@@ -83,6 +83,7 @@ export default function LandingPage() {
     const [profileStatus, setProfileStatus] = useState(null)
     const [profileSending, setProfileSending] = useState(false)
     const [profileResult, setProfileResult] = useState(null)
+    const [zusatzOffen, setZusatzOffen] = useState(false)
     const [selectedTender, setSelectedTender] = useState(null)
     // Die gemeinsame Go/No-Go-Tafel. Menschen legen Treffer per Klick
     // darauf, Agenten ueber die WebMCP-Werkzeuge - beide arbeiten auf
@@ -492,6 +493,11 @@ export default function LandingPage() {
         }
     }
 
+    // Uebernommene oder von einem Agenten gesetzte Angaben sollen sichtbar sein.
+    // Nur aufklappen, nie zuklappen: sonst schloesse sich der Bereich, waehrend
+    // jemand das letzte Feld darin leert.
+    const hatZusatzangaben = Boolean(profileData.industry || profileData.region || profileData.budget || profileData.frequency)
+    useEffect(() => { if (hatZusatzangaben) setZusatzOffen(true) }, [hatZusatzangaben])
     const hatAuswahlFuerPilot = Boolean(tenderQuery.trim() || tenderVertical || tenderRegion.trim() || exclusions.trim() || merkliste.length > 0)
 
     // ===== WebMCP =====
@@ -600,18 +606,23 @@ export default function LandingPage() {
         setProfileSending(false)
     }
 
+    const zuDenErgebnissen = () => document.getElementById('ergebnisse')?.scrollIntoView?.({ behavior: 'smooth' })
+
     return (
-        <>
+        <div className="startseite">
             <Seo path="/" faq={FAQS.map((eintrag) => ({ frage: eintrag.q, antwort: eintrag.a }))} />
 
             <section className="search-hero" id="start">
-                <img className="hero-foto" src="/hero/oeffentliche-ausschreibungen-team-recherche.webp" alt="Team bespricht öffentliche Ausschreibungen gemeinsam am Laptop im Büro" width={1920} height={1280} fetchPriority="high" />
+                {/* Auf dem Handy laege das Foto unter dem Text; die leere Quelle spart dort den Download. */}
+                <picture>
+                    <source media="(max-width: 768px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+                    <img className="hero-foto" src="/hero/oeffentliche-ausschreibungen-team-recherche.webp" alt="Team bespricht öffentliche Ausschreibungen gemeinsam am Laptop im Büro" width={1920} height={1280} fetchPriority="high" />
+                </picture>
                 <div className="hero-foto__schleier" aria-hidden="true"></div>
                 <div className="container">
-                    <span className="search-hero__eyebrow">Öffentliche Aufträge. Eine klare Vorauswahl.</span>
-                    <h1>Öffentliche Ausschreibungen finden.<br /><span className="gradient-text">Die richtige Entscheidung treffen.</span></h1>
-                    <p>Leistung und Region eingeben. Treffer mit Originalquelle prüfen. Interessante Verfahren im Blick behalten.</p>
-                    <form className="entry-search" id="suche" toolname="search_tenders_form" tooldescription="Set search terms and filters for public tenders; show matching notices on this page." onSubmit={(event) => { event.preventDefault(); trackEvent('Suche-Ausgefuehrt', { gewerk: tenderVertical || 'alle', land: tenderLand }); document.getElementById('ergebnisse')?.scrollIntoView({ behavior: 'smooth' }) }}>
+                    <h1>Öffentliche Ausschreibungen automatisch finden. <span className="gradient-text">Sofort sehen, was dafür und was dagegen spricht.</span></h1>
+                    <p>18 Vergabequellen in einer Suche: TED, Bund, DTVP und Landesportale. Zu jedem Treffer bekommen Sie Restzeit, Entscheidungskarte und den Link zur Originalquelle.</p>
+                    <form className="entry-search" id="suche" toolname="search_tenders_form" tooldescription="Set search terms and filters for public tenders; show matching notices on this page." onSubmit={(event) => { event.preventDefault(); trackEvent('Suche-Ausgefuehrt', { gewerk: tenderVertical || 'alle', land: tenderLand }); zuDenErgebnissen() }}>
                         <div className="entry-search__fields">
                             <label htmlFor="tender-query">Welche Leistung bieten Sie an?
                                 <input id="tender-query" name="query" type="search" autoComplete="on" placeholder="z. B. Fenster, Fassaden, Marketing …" value={tenderQuery} onChange={(event) => setTenderQuery(event.target.value)} maxLength={160} />
@@ -620,14 +631,15 @@ export default function LandingPage() {
                                 <select id="tender-gewerk" name="vertical" autoComplete="on" value={tenderVertical} onChange={(event) => setTenderVertical(event.target.value)}>{GEWERKE.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select>
                             </label>
                             <label htmlFor="tender-region">Leistungsregion
-                                <input id="tender-region" name="performance_region" type="text" autoComplete="on" placeholder="Bundesweit oder z. B. Berlin" list="regionen" value={tenderRegion} onChange={(event) => setTenderRegion(event.target.value)} maxLength={160} />
+                                <input id="tender-region" name="performance_region" type="text" autoComplete="on" placeholder="z. B. Berlin" list="regionen" value={tenderRegion} onChange={(event) => setTenderRegion(event.target.value)} maxLength={160} />
                                 <datalist id="regionen">{['Berlin', 'Brandenburg', 'Bayern', 'Baden-Württemberg', 'Hamburg', 'Hessen', 'Nordrhein-Westfalen', 'Sachsen', 'Niedersachsen'].map((region) => <option key={region} value={region} />)}</datalist>
                             </label>
-                            <button className="btn btn--primary" type="submit">Aufträge finden <span aria-hidden="true">↓</span></button>
+                            <button className="btn btn--primary" type="submit">Aufträge finden</button>
                         </div>
+                        <div className="tender-search__presets" role="group" aria-label="Beispielsuchen"><span aria-hidden="true">Direkt ausprobieren:</span>{TENDER_PRESETS.map((preset) => <button type="button" key={preset.value} className={tenderQuery === preset.value ? 'is-active' : ''} aria-pressed={tenderQuery === preset.value} onClick={() => { setTenderQuery(preset.value); setTenderVertical(''); zuDenErgebnissen() }}>{preset.label}</button>)}</div>
                         <div className="entry-search__bottom">
-                            <span>Kostenlos suchen · Ohne Anmeldung · <a href="#profil">Pilot mit E-Mail-Digest: 0 € →</a></span>
-                            <details className="search-options"><summary>Land & Entscheidungskriterien</summary>
+                            <span>Kostenlos und ohne Anmeldung. <a href="#profil">Suche als persönlichen Agenten einrichten lassen (Pilot, 0 €)</a></span>
+                            <details className="search-options"><summary>Land und Ausschlüsse</summary>
                                 <div className="search-options__fields">
                                     <label htmlFor="tender-country">Land<select id="tender-country" name="country" autoComplete="on" value={tenderLand} onChange={(event) => setTenderLand(event.target.value)}><option value="DEU">Deutschland</option><option value="AUT">Österreich</option><option value="GBR">Großbritannien</option><option value="USA">USA (SAM.gov)</option>{!['DEU', 'AUT', 'GBR', 'USA'].includes(tenderLand) && <option value={tenderLand}>{tenderLand}</option>}</select></label>
                                     <label htmlFor="tender-exclusions">Ausschlussbegriffe<input id="tender-exclusions" name="exclusions" type="text" autoComplete="on" placeholder="z. B. Personalüberlassung, Winterdienst" value={exclusions} onChange={(event) => setExclusions(event.target.value)} maxLength={300} /></label>
@@ -637,7 +649,6 @@ export default function LandingPage() {
                             </details>
                         </div>
                     </form>
-                    <div className="search-hero__footer"><span>Kuratiert: Fenster &amp; Fassade, Planung, Marketing &amp; Digital · Bau gesamt über CPV-Gewerke.</span><Link to="/status">Quellen &amp; Abdeckung ↗</Link></div>
                 </div>
             </section>
 
@@ -645,30 +656,47 @@ export default function LandingPage() {
                 <div className="container">
                     <div className="tender-search">
                         <div className="workspace__heading">
-                            <div><span className="section__label">Ihre Vorauswahl</span><h2>Aufträge, die Sie weiterbringen.</h2><p>{tendersLoading ? 'Treffer werden gesucht …' : `${tenders.length} Treffer geladen`}{tenderRegion ? ` · ${tenderRegion}` : ' · Alle Leistungsregionen'}{latestSuccessAt ? ` · Letzter Quellenabruf ${formatDate(latestSuccessAt)}` : ''}</p></div>
+                            <div><h2>Aktuelle öffentliche Ausschreibungen</h2><p>{tendersLoading ? 'Treffer werden gesucht …' : `${tenders.length} Treffer geladen`}{tenderRegion ? `, Region ${tenderRegion}` : ', alle Regionen'}.{latestSuccessAt ? ` Letzter Quellenabruf ${formatDate(latestSuccessAt)}. ` : ' '}<Link to="/status">Quellen und Abdeckung</Link></p></div>
                             <button className="btn btn--outline" type="button" onClick={saveSearch} disabled={tendersLoading || moreLoading || !!tendersError || checkingSearches || savingSearch}>{savingSearch ? 'Suche wird gespeichert …' : 'Suche speichern'}</button>
                         </div>
-                        <div className="tender-search__presets" aria-label="Beispielsuchen">{TENDER_PRESETS.map((preset) => <button type="button" key={preset.value} className={tenderQuery === preset.value ? 'is-active' : ''} onClick={() => { setTenderQuery(preset.value); setTenderVertical('') }}>{preset.label}</button>)}</div>
                         {searchNotice && <p className="workspace-notice" role="status">{searchNotice}</p>}
-                        {tendersLoading && <div className="result-skeleton" role="status"><span className="sr-only">Aktuelle Ausschreibungen werden geladen …</span>{[1, 2, 3].map((item) => <div key={item} />)}</div>}
+                        {tendersLoading && <div className="result-skeleton" role="status"><span className="sr-only">Aktuelle Ausschreibungen werden geladen …</span>{[1, 2, 3, 4, 5, 6].map((item) => <div key={item} />)}</div>}
                         {tendersError && <div className="tender-state tender-state--error" role="alert">{tendersError} <button type="button" className="source-trigger" onClick={() => setSearchRetry((value) => value + 1)}>Erneut versuchen</button></div>}
                         {!tendersLoading && !tendersError && tenders.length === 0 && <div className="tender-state"><h3>Für diese Kombination gibt es gerade keinen Treffer.</h3><p>Probieren Sie einen allgemeineren Leistungsbegriff oder erweitern Sie die Region. Unbekannte Leistungsorte werden bei einer Regionssuche nicht einbezogen.</p><button type="button" className="source-trigger" onClick={() => { setTenderRegion(''); setTenderVertical(''); setTenderQuery('') }}>Filter zurücksetzen</button></div>}
                         {!tendersLoading && !tendersError && tenders.length > 0 && <div className="tender-grid">
-                            {tenders.map((tender) => <article className="tender-card opportunity" key={tender.id}>
-                                <div className="tender-card__meta"><span>{(tender.source || '').toUpperCase()}</span><span>{tender.deadline_at ? 'Frist erfasst' : 'Frist offen'}</span></div>
-                                <h3><button type="button" onClick={() => setSelectedTender(tender)}>{tender.title}</button></h3>
-                                <p className="opportunity__buyer">{tender.buyer_name || 'Auftraggeber nicht angegeben'}</p>
-                                <p className="opportunity__description">{tender.description ? `${tender.description.slice(0, 220)}${tender.description.length > 220 ? ' …' : ''}` : 'Leistungsumfang in der Originalbekanntmachung prüfen.'}</p>
-                                <dl><div><dt>Leistungsort</dt><dd>{tender.performance_location || (tender.performance_nuts?.length ? `NUTS ${tender.performance_nuts.join(', ')}` : 'Noch ungeklärt')}</dd></div><div><dt>Frist</dt><dd className={!tender.deadline_at ? 'is-uncertain' : ''}>{fristText(tender)}</dd></div><div><dt>Auftragswert</dt><dd>{formatCurrency(tender.estimated_value_eur) || 'Nicht veröffentlicht'}</dd></div></dl>
-                                <div className="tender-card__aktionen"><button type="button" className="btn btn--primary" onClick={() => { trackEvent('Entscheidungskarte-Geoeffnet', { quelle: tender.source || 'unbekannt' }); setSelectedTender(tender) }}>Entscheidung prüfen</button><button type="button" className="source-trigger" disabled={!aufTafel(tender.id) && merkliste.length >= MERKLISTE_GRENZE} onClick={() => merklisteAufnehmen(tender, { suchbegriff: tenderQuery })}>{aufTafel(tender.id) ? '✓ Gemerkt' : 'Merken'}</button></div>
-                                {quellenUrl(tender.source_url) && <a className="opportunity__source" href={quellenUrl(tender.source_url)} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('Originalquelle-Geklickt', { quelle: tender.source || 'unbekannt' })}>Originalquelle direkt öffnen ↗</a>}
-                            </article>)}
+                            {tenders.map((tender) => {
+                                const frist = restzeit(tender.deadline_at)
+                                const ort = tender.performance_location || (tender.performance_nuts?.length ? `NUTS ${tender.performance_nuts.join(', ')}` : '')
+                                const wert = formatCurrency(tender.estimated_value_eur)
+                                const quelle = quellenUrl(tender.source_url)
+                                const gemerkt = aufTafel(tender.id)
+                                // Vier Zeilen, die per Subgrid ueber die ganze Reihe fluchten. Fehlende
+                                // Angaben entfallen hier; die Entscheidungskarte listet sie als offen.
+                                return <article className="tender-card opportunity" key={tender.id}>
+                                    <div className="opportunity__kopf"><span className={`frist-chip ist-${frist.stufe}`}>{frist.text}</span><span className="opportunity__quelle">{(tender.source || '').toUpperCase()}</span></div>
+                                    <div className="opportunity__inhalt">
+                                        <h3><button type="button" onClick={() => setSelectedTender(tender)}>{tender.title}</button></h3>
+                                        <p className="opportunity__buyer">{tender.buyer_name || 'Auftraggeber nicht angegeben'}</p>
+                                        {tender.description && <p className="opportunity__description">{tender.description.slice(0, 220)}</p>}
+                                    </div>
+                                    <dl className="opportunity__fakten">
+                                        {ort && <div><dt>Ort</dt><dd>{ort}</dd></div>}
+                                        {tender.deadline_at && <div><dt>Frist</dt><dd>{fristText(tender)}</dd></div>}
+                                        {wert && <div><dt>Wert</dt><dd>{wert}</dd></div>}
+                                    </dl>
+                                    <div className="opportunity__aktionen">
+                                        <button type="button" className="btn btn--primary" onClick={() => { trackEvent('Entscheidungskarte-Geoeffnet', { quelle: tender.source || 'unbekannt' }); setSelectedTender(tender) }}>Entscheidung prüfen</button>
+                                        <button type="button" className="source-trigger" aria-pressed={gemerkt} disabled={!gemerkt && merkliste.length >= MERKLISTE_GRENZE} onClick={() => merklisteAufnehmen(tender, { suchbegriff: tenderQuery })}>{gemerkt ? '✓ Gemerkt' : 'Merken'}</button>
+                                        {quelle && <a className="opportunity__source" href={quelle} target="_blank" rel="noopener noreferrer" aria-label={`Originalquelle öffnen: ${tender.title}`} onClick={() => trackEvent('Originalquelle-Geklickt', { quelle: tender.source || 'unbekannt' })}>Original ↗</a>}
+                                    </div>
+                                </article>
+                            })}
                         </div>}
                         {!tendersLoading && !tendersError && <div className="workspace__pagination">{hasMore ? <button type="button" className="btn btn--outline" disabled={moreLoading} onClick={loadMore}>{moreLoading ? 'Weitere Aufträge werden geladen …' : 'Weitere Aufträge laden ↓'}</button> : tenders.length > 0 && <p>Alle Treffer dieser Suche geladen.</p>}{moreError && <p role="alert">{moreError}</p>}</div>}
 
+                        <div className={`dranbleiben ${savedSearches.length || merkliste.length ? '' : 'dranbleiben--leer'}`}>
                         <section className="saved-searches" id="gespeichert" aria-labelledby="saved-title">
-                            <div className="workspace__heading"><div><span className="section__label">Dranbleiben</span><h3 id="saved-title">Ihre gespeicherten Suchen</h3><p>Auf diesem Gerät gespeichert. Beim Öffnen und Aktualisieren vergleichen wir neue Treffer, Fristen und bereits erfasste Unterlagen.</p></div><button type="button" className="source-trigger" disabled={checkingSearches || !savedSearches.length} onClick={() => checkSavedSearches(savedSearches)}>{checkingSearches ? 'Wird geprüft …' : 'Jetzt aktualisieren ↻'}</button></div>
-                            {!savedSearches.length && <p className="saved-searches__empty">Eine gute Suche muss man nicht zweimal bauen. Speichern Sie Ihre Auswahl oben – Änderungen erscheinen hier.</p>}
+                            <div className="workspace__heading"><div><h3 id="saved-title">Ihre gespeicherten Suchen</h3><p>{savedSearches.length ? 'Auf diesem Gerät gespeichert. Beim Öffnen und Aktualisieren vergleichen wir neue Treffer, Fristen und bereits erfasste Unterlagen.' : 'Speichern Sie eine Suche über den Trefferkarten. Beim nächsten Besuch stehen hier neue Treffer, geänderte Fristen und geänderte Unterlagen.'}</p></div>{savedSearches.length > 0 && <button type="button" className="source-trigger" disabled={checkingSearches} onClick={() => checkSavedSearches(savedSearches)}>{checkingSearches ? 'Wird geprüft …' : 'Jetzt aktualisieren ↻'}</button>}</div>
                             {savedSearches.map((saved) => <article className="saved-search" key={saved.id}>
                                 <div className="saved-search__heading"><div><h4>{saved.criteria.search || GEWERKE.find((g) => g.value === saved.criteria.vertical)?.label || 'Alle Leistungen'}</h4><p>{saved.criteria.region || 'Alle Regionen'} · {saved.criteria.country} · {saved.checkedAt ? `Geprüft ${formatDate(saved.checkedAt)}` : 'Noch nicht geprüft'}</p></div><div className="saved-search__actions"><button type="button" className="source-trigger" onClick={() => openSavedSearch(saved)}>Suche öffnen</button><button type="button" className="source-trigger" onClick={() => uebernehmeInPilotprofil(saved.criteria)}>Als E-Mail-Alert anfragen →</button><button type="button" className="source-trigger" disabled={checkingSearches} onClick={() => savedSearchesWrite(savedSearches.filter((row) => row.id !== saved.id))}>Entfernen</button></div></div>
                                 {searchErrors[saved.id] && <p role="alert">{searchErrors[saved.id]}. Der letzte geprüfte Stand bleibt erhalten.</p>}
@@ -677,15 +705,14 @@ export default function LandingPage() {
                                 {watchCoverage[saved.id]?.enabled && watchCoverage[saved.id]?.total > watchCoverage[saved.id]?.supported && <p className="saved-search__quiet">Automatische Unterlagenprüfung für {watchCoverage[saved.id].supported} von {watchCoverage[saved.id].total} beobachteten Verfahren möglich. Nicht jedes Portal gibt seine Unterlagen frei; bei den übrigen bitte die Quelle prüfen.</p>}
                                 {saved.updates.length > 0 ? <><ul className="search-updates">{saved.updates.map((update) => <li key={update.fingerprint}><span className={`search-updates__badge is-${update.kind}`}>{update.label}</span><div>{quellenUrl(update.tender.source_url) ? <a href={quellenUrl(update.tender.source_url)} target="_blank" rel="noopener noreferrer">{update.tender.title} ↗</a> : <span>{update.tender.title}</span>}{update.kind === 'deadline' && <p>{update.previousLabel || (update.previous ? formatDate(update.previous) : 'Nicht erfasst')} → {update.valueLabel || (update.value ? formatDate(update.value) : 'Nicht mehr angegeben')}</p>}</div></li>)}</ul><button type="button" className="source-trigger" disabled={checkingSearches} onClick={() => savedSearchesWrite(savedSearches.map((row) => row.id === saved.id ? { ...row, updates: [] } : row))}>Änderungen als gelesen markieren</button></> : !searchErrors[saved.id] && <p className="saved-search__quiet">Keine neuen Änderungen seit dem letzten Vergleich.</p>}
                             </article>)}
-                            <p className="workspace__hint">Je Suche: die ersten 25 Treffer und bis zu 25 beobachtete Verfahren. Unterstützte öffentliche Unterlagen werden im Hintergrund regelmäßig geprüft; Änderungen erscheinen nach dem nächsten Abgleich. Andere Unterlagen bitte direkt an der Quelle prüfen. Keine E-Mail-Benachrichtigung in dieser Browseransicht. Für regelmäßige E-Mail-Digests: <a href="#profil">Pilotprofil anfragen</a>.</p>
+                            {savedSearches.length > 0 && <p className="workspace__hint">Je Suche: die ersten 25 Treffer und bis zu 25 beobachtete Verfahren. Unterstützte öffentliche Unterlagen werden im Hintergrund regelmäßig geprüft; Änderungen erscheinen nach dem nächsten Abgleich. Andere Unterlagen bitte direkt an der Quelle prüfen. Keine E-Mail-Benachrichtigung in dieser Browseransicht. Für regelmäßige E-Mail-Digests: <a href="#profil">Pilotprofil anfragen</a>.</p>}
                         </section>
 
                         <div className="tafel" id="tafel">
                             <div className="tafel__kopf">
                                 <div>
-                                    <span className="profile-lead__eyebrow">{texte.eyebrow}</span>
                                     <h3>{texte.titel}</h3>
-                                    <p>{texte.einleitung}</p>
+                                    <p>{merkliste.length ? texte.einleitung : texte.leer}</p>
                                 </div>
                                 {merkliste.length > 0 && (
                                     <div className="tafel__kopf-aktionen">
@@ -703,9 +730,7 @@ export default function LandingPage() {
                             </div>
                             {tafelHinweis && <p className="workspace-notice" role="status">{tafelHinweis}</p>}
 
-                            {merkliste.length === 0 ? (
-                                <div className="tender-state">{texte.leer}</div>
-                            ) : (
+                            {merkliste.length > 0 && (
                                 <div className="tafel__liste">
                                     {merkliste.map((eintrag) => {
                                         const bilanz = gruendeBilanz(eintrag.gruende)
@@ -779,80 +804,115 @@ export default function LandingPage() {
                                 </div>
                             )}
                         </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-                        <div className={`profile-lead ${profileStatus === 'success' ? 'profile-lead--done' : ''}`} id="profil">
-                            {profileStatus === 'success' ? (
-                                <div className="profile-success" aria-live="polite">
-                                    <div className="profile-success__head">
-                                        <span className="profile-lead__eyebrow">✓ Pilotanfrage eingegangen · 0 € in der Pilotphase</span>
-                                        <h3>Vielen Dank – wir bereiten das Suchprofil für {profileResult?.company || 'Ihr Unternehmen'} vor.</h3>
-                                        <p>
-                                            Unsere Rückmeldung und später Ihr persönlicher Anmeldelink gehen an{' '}
-                                            <strong>{profileResult?.email || 'Ihre geschäftliche E-Mail-Adresse'}</strong>
-                                            {[profileResult?.industry, profileResult?.region].filter(Boolean).length > 0 && (
-                                                <> ({[profileResult?.industry, profileResult?.region].filter(Boolean).join(' · ')})</>
-                                            )}
-                                            . Es entstehen keine Kosten und kein automatisches Abo.
-                                        </p>
-                                    </div>
+            {selectedTender && <dialog ref={dialogRef} className="decision-dialog" aria-labelledby="decision-title" onCancel={() => setSelectedTender(null)} onClick={(event) => { if (event.target === event.currentTarget) setSelectedTender(null) }}>
+                <div className="decision-dialog__panel">
+                    <button type="button" className="decision-dialog__close" aria-label="Entscheidungskarte schließen" onClick={() => setSelectedTender(null)}>×</button>
+                    <span className="section__label">Entscheidungskarte</span>
+                    <h2 id="decision-title">{selectedTender.title}</h2>
+                    <p>{selectedTender.buyer_name || 'Auftraggeber nicht angegeben'}</p>
+                    <Entscheidungskarte tender={selectedTender} criteria={merkliste.find((row) => row.id === String(selectedTender.id))?.criteria || criteria} evidence={merkliste.find((row) => row.id === String(selectedTender.id))?.evidence} onEvidenceChange={(type, value) => nachweisSetzen(selectedTender, type, value)} />
+                    <div className="decision-dialog__actions">
+                        {quellenUrl(selectedTender.source_url) && <a className="btn btn--primary" href={quellenUrl(selectedTender.source_url)} target="_blank" rel="noopener noreferrer">Original & Unterlagen öffnen ↗</a>}
+                        <button type="button" className="btn btn--outline" disabled={!aufTafel(selectedTender.id) && merkliste.length >= MERKLISTE_GRENZE} onClick={() => merklisteAufnehmen(selectedTender, { suchbegriff: tenderQuery })}>{aufTafel(selectedTender.id) ? '✓ Auf Ihrer Merkliste' : 'Auf die Merkliste'}</button>
+                    </div>
+                    {!aufTafel(selectedTender.id) && merkliste.length >= MERKLISTE_GRENZE && <p>Ihre Merkliste ist voll. Entfernen Sie einen Eintrag, um weitere Nachweisstände zu speichern.</p>}
+                </div>
+            </dialog>}
+            <Prozess />
 
-                                    <ol className="profile-success__steps">
-                                        <li>
-                                            <strong>1 · CPV- &amp; Quellen-Abgleich (innerhalb von 24 Std. an Werktagen)</strong>
-                                            <span>Wir übersetzen Ihre Leistungen in passende CPV-Codes, Fachbegriffe und Ausschlüsse über unsere 18 Live-Quellen.</span>
-                                        </li>
-                                        <li>
-                                            <strong>2 · Erste echte Treffer per E-Mail</strong>
-                                            <span>Sie erhalten eine konkrete Vorauswahl aktueller Ausschreibungen samt Treffer-Begründung zur kurzen Abstimmung.</span>
-                                        </li>
-                                        <li>
-                                            <strong>3 · Kostenfreier Pilot-Zugang per Magic Link</strong>
-                                            <span>Passt das Profil, schalten wir Ihr geschütztes Dashboard inklusive regelmäßigem E-Mail-Digest frei – ohne Passwort, ohne Zahlungsdaten.</span>
-                                        </li>
-                                    </ol>
+            {/* ===== BLICK IN DEN PILOTBETRIEB ===== */}
+            <ProduktEinblick />
 
-                                    <div className="profile-success__actions">
-                                        <a href="#suche" className="btn btn--primary">Weiter Live-Aufträge prüfen ↑</a>
-                                        <Link to="/entwickler" className="btn btn--outline">Sofort Free-API-Key holen →</Link>
-                                        <button
-                                            type="button"
-                                            className="source-trigger"
-                                            onClick={() => {
-                                                setProfileStatus(null)
-                                                setProfileResult(null)
-                                            }}
-                                        >
-                                            Weiteres Suchprofil einreichen
-                                        </button>
-                                    </div>
-                                </div>
-                            ) : (
-                                <>
-                                    <div>
-                                        <span className="profile-lead__eyebrow">Nächster Schritt · Kostenfrei im Pilot</span>
-                                        <h3>Persönlichen Ausschreibungsagenten vorbereiten</h3>
-                                        <p>
-                                            Hinterlegen Sie Ihr Suchprofil. Wir prüfen passende Branchen, Regionen und
-                                            Auftragsgrößen und schalten Ihren geschützten Zugang inklusive E-Mail-Digest per Magic Link frei.
-                                        </p>
-                                        {hatAuswahlFuerPilot && (
-                                            <button type="button" className="btn btn--outline profile-lead__prefill" onClick={() => uebernehmeInPilotprofil(criteria)}>
-                                                Aktuelle Suche &amp; Merkliste übernehmen
-                                            </button>
+            {/* ===== PILOTPROFIL ===== */}
+            <section className="section">
+                <div className="container">
+                    <div className={`profile-lead ${profileStatus === 'success' ? 'profile-lead--done' : ''}`} id="profil">
+                        {profileStatus === 'success' ? (
+                            <div className="profile-success" aria-live="polite">
+                                <div className="profile-success__head">
+                                    <span className="profile-lead__eyebrow">✓ Pilotanfrage eingegangen · 0 € in der Pilotphase</span>
+                                    <h3>Vielen Dank – wir bereiten das Suchprofil für {profileResult?.company || 'Ihr Unternehmen'} vor.</h3>
+                                    <p>
+                                        Unsere Rückmeldung und später Ihr persönlicher Anmeldelink gehen an{' '}
+                                        <strong>{profileResult?.email || 'Ihre geschäftliche E-Mail-Adresse'}</strong>
+                                        {[profileResult?.industry, profileResult?.region].filter(Boolean).length > 0 && (
+                                            <> ({[profileResult?.industry, profileResult?.region].filter(Boolean).join(' · ')})</>
                                         )}
+                                        . Es entstehen keine Kosten und kein automatisches Abo.
+                                    </p>
+                                </div>
+
+                                <ol className="profile-success__steps">
+                                    <li>
+                                        <strong>1 · CPV- &amp; Quellen-Abgleich (innerhalb von 24 Std. an Werktagen)</strong>
+                                        <span>Wir übersetzen Ihre Leistungen in passende CPV-Codes, Fachbegriffe und Ausschlüsse über unsere 18 Live-Quellen.</span>
+                                    </li>
+                                    <li>
+                                        <strong>2 · Erste echte Treffer per E-Mail</strong>
+                                        <span>Sie erhalten eine konkrete Vorauswahl aktueller Ausschreibungen samt Treffer-Begründung zur kurzen Abstimmung.</span>
+                                    </li>
+                                    <li>
+                                        <strong>3 · Kostenfreier Pilot-Zugang per Magic Link</strong>
+                                        <span>Passt das Profil, schalten wir Ihr geschütztes Dashboard inklusive regelmäßigem E-Mail-Digest frei – ohne Passwort, ohne Zahlungsdaten.</span>
+                                    </li>
+                                </ol>
+
+                                <div className="profile-success__actions">
+                                    <a href="#suche" className="btn btn--primary">Weiter Live-Aufträge prüfen ↑</a>
+                                    <Link to="/entwickler" className="btn btn--outline">Sofort Free-API-Key holen →</Link>
+                                    <button
+                                        type="button"
+                                        className="source-trigger"
+                                        onClick={() => {
+                                            setProfileStatus(null)
+                                            setProfileResult(null)
+                                        }}
+                                    >
+                                        Weiteres Suchprofil einreichen
+                                    </button>
+                                </div>
+                            </div>
+                        ) : (
+                            <>
+                                <div>
+                                    <h2>Lassen Sie Ihren Agenten für sich suchen</h2>
+                                    <p>Beschreiben Sie, was Ihr Betrieb anbietet. Wir richten daraus Ihr Suchprofil ein.</p>
+                                    <ol className="profile-lead__ablauf">
+                                        <li><strong>Innerhalb von 24 Stunden an Werktagen</strong> gleichen wir Ihre Leistungen mit CPV-Codes und unseren 18 Quellen ab.</li>
+                                        <li><strong>Per E-Mail</strong> bekommen Sie eine erste Vorauswahl mit Begründung je Treffer.</li>
+                                        <li><strong>Passt das Profil,</strong> schalten wir Ihren Kundenbereich frei. Die Anmeldung läuft per Link, ohne Passwort.</li>
+                                    </ol>
+                                    {hatAuswahlFuerPilot && (
+                                        <button type="button" className="btn btn--outline profile-lead__prefill" onClick={() => uebernehmeInPilotprofil(criteria)}>
+                                            Aktuelle Suche &amp; Merkliste übernehmen
+                                        </button>
+                                    )}
+                                </div>
+                                <form className="profile-lead__form" onSubmit={handleProfileSubmit} onInvalid={(e) => setInvalidField((current) => current ?? e.target.id)} onInput={(e) => { if (e.target.id === invalidField) setInvalidField(null) }}>
+                                    <input className="form-honeypot" type="text" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" value={profileData.website} onChange={(e) => setProfileData({ ...profileData, website: e.target.value })} />
+                                    <div className="profile-lead__grid">
+                                        <label className="profile-lead__field" htmlFor="profile-company">Unternehmen *
+                                            <input id="profile-company" name="company" type="text" autoComplete="organization" aria-invalid={invalidField === 'profile-company'} aria-describedby={invalidField === 'profile-company' ? 'profile-company-error' : undefined} value={profileData.company} onChange={(e) => setProfileData({ ...profileData, company: e.target.value })} required />
+                                            {invalidField === 'profile-company' && <span id="profile-company-error" className="field-error">Bitte geben Sie Ihr Unternehmen an.</span>}
+                                        </label>
+                                        <label className="profile-lead__field" htmlFor="profile-email">Geschäftliche E-Mail *
+                                            <input id="profile-email" name="email" type="email" autoComplete="email" aria-invalid={invalidField === 'profile-email'} aria-describedby={invalidField === 'profile-email' ? 'profile-email-hint profile-email-error' : 'profile-email-hint'} value={profileData.email} onChange={(e) => setProfileData({ ...profileData, email: e.target.value })} required />
+                                            <span id="profile-email-hint" className="field-hint">An diese Adresse senden wir die Antwort auf Ihre Pilotanfrage.</span>
+                                            {invalidField === 'profile-email' && <span id="profile-email-error" className="field-error">Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse an.</span>}
+                                        </label>
                                     </div>
-                                    <form className="profile-lead__form" onSubmit={handleProfileSubmit} onInvalid={(e) => setInvalidField((current) => current ?? e.target.id)} onInput={(e) => { if (e.target.id === invalidField) setInvalidField(null) }}>
-                                        <input className="form-honeypot" type="text" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" value={profileData.website} onChange={(e) => setProfileData({ ...profileData, website: e.target.value })} />
+                                    <label className="profile-lead__field" htmlFor="profile-services">Welche Leistungen sollen Agenten für Sie suchen? *
+                                        <textarea id="profile-services" name="services" autoComplete="off" aria-invalid={invalidField === 'profile-services'} aria-describedby={invalidField === 'profile-services' ? 'profile-services-error' : undefined} value={profileData.services} onChange={(e) => setProfileData({ ...profileData, services: e.target.value })} required />
+                                        {invalidField === 'profile-services' && <span id="profile-services-error" className="field-error">Bitte beschreiben Sie die gesuchten Leistungen.</span>}
+                                    </label>
+                                    <details className="profile-lead__optional" open={zusatzOffen} onToggle={(event) => setZusatzOffen(event.currentTarget.open)}>
+                                        <summary>Branche, Region und Auftragsgröße ergänzen (optional)</summary>
                                         <div className="profile-lead__grid">
-                                            <label className="profile-lead__field" htmlFor="profile-company">Unternehmen *
-                                                <input id="profile-company" name="company" type="text" autoComplete="organization" aria-invalid={invalidField === 'profile-company'} aria-describedby={invalidField === 'profile-company' ? 'profile-company-error' : undefined} value={profileData.company} onChange={(e) => setProfileData({ ...profileData, company: e.target.value })} required />
-                                                {invalidField === 'profile-company' && <span id="profile-company-error" className="field-error">Bitte geben Sie Ihr Unternehmen an.</span>}
-                                            </label>
-                                            <label className="profile-lead__field" htmlFor="profile-email">Geschäftliche E-Mail *
-                                                <input id="profile-email" name="email" type="email" autoComplete="email" aria-invalid={invalidField === 'profile-email'} aria-describedby={invalidField === 'profile-email' ? 'profile-email-hint profile-email-error' : 'profile-email-hint'} value={profileData.email} onChange={(e) => setProfileData({ ...profileData, email: e.target.value })} required />
-                                                <span id="profile-email-hint" className="field-hint">An diese Adresse senden wir die Antwort auf Ihre Pilotanfrage.</span>
-                                                {invalidField === 'profile-email' && <span id="profile-email-error" className="field-error">Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse an.</span>}
-                                            </label>
                                             <label className="profile-lead__field" htmlFor="profile-industry">Branche
                                                 <select id="profile-industry" name="industry" autoComplete="off" value={profileData.industry} onChange={(e) => setProfileData({ ...profileData, industry: e.target.value })}>
                                                     <option value="">Branche wählen</option>
@@ -886,48 +946,22 @@ export default function LandingPage() {
                                                 </select>
                                             </label>
                                         </div>
-                                        <label className="profile-lead__field" htmlFor="profile-services">Welche Leistungen sollen Agenten für Sie suchen? *
-                                            <textarea id="profile-services" name="services" autoComplete="off" aria-invalid={invalidField === 'profile-services'} aria-describedby={invalidField === 'profile-services' ? 'profile-services-error' : undefined} value={profileData.services} onChange={(e) => setProfileData({ ...profileData, services: e.target.value })} required />
-                                            {invalidField === 'profile-services' && <span id="profile-services-error" className="field-error">Bitte beschreiben Sie die gesuchten Leistungen.</span>}
-                                        </label>
-                                        <button type="submit" className="btn btn--primary" disabled={profileSending}>
-                                            {profileSending ? 'Profil wird gesendet...' : 'Kostenfreien Pilotzugang anfragen'}
-                                        </button>
-                                        <p className="field-hint">0 € in der Pilotphase · unverbindlich · keine Zahlungsdaten nötig.</p>
-                                        {profileStatus === 'error' && (
-                                            <p className="form-status form-status--error" role="alert">
-                                                Das Profil konnte nicht gesendet werden. Bitte nutzen Sie das Kontaktformular unten.
-                                            </p>
-                                        )}
-                                    </form>
-                                </>
-                            )}
-                        </div>
+                                    </details>
+                                    <button type="submit" className="btn btn--primary" disabled={profileSending}>
+                                        {profileSending ? 'Profil wird gesendet...' : 'Kostenfreien Pilotzugang anfragen'}
+                                    </button>
+                                    <p className="field-hint">In der Pilotphase 0 €, unverbindlich und ohne Zahlungsdaten.</p>
+                                    {profileStatus === 'error' && (
+                                        <p className="form-status form-status--error" role="alert">
+                                            Das Profil konnte nicht gesendet werden. Bitte nutzen Sie das Kontaktformular unten.
+                                        </p>
+                                    )}
+                                </form>
+                            </>
+                        )}
                     </div>
                 </div>
             </section>
-
-            {selectedTender && <dialog ref={dialogRef} className="decision-dialog" aria-labelledby="decision-title" onCancel={() => setSelectedTender(null)} onClick={(event) => { if (event.target === event.currentTarget) setSelectedTender(null) }}>
-                <div className="decision-dialog__panel">
-                    <button type="button" className="decision-dialog__close" aria-label="Entscheidungskarte schließen" onClick={() => setSelectedTender(null)}>×</button>
-                    <span className="section__label">Entscheidungskarte</span>
-                    <h2 id="decision-title">{selectedTender.title}</h2>
-                    <p>{selectedTender.buyer_name || 'Auftraggeber nicht angegeben'}</p>
-                    <Entscheidungskarte tender={selectedTender} criteria={merkliste.find((row) => row.id === String(selectedTender.id))?.criteria || criteria} evidence={merkliste.find((row) => row.id === String(selectedTender.id))?.evidence} onEvidenceChange={(type, value) => nachweisSetzen(selectedTender, type, value)} />
-                    <div className="decision-dialog__actions">
-                        {quellenUrl(selectedTender.source_url) && <a className="btn btn--primary" href={quellenUrl(selectedTender.source_url)} target="_blank" rel="noopener noreferrer">Original & Unterlagen öffnen ↗</a>}
-                        <button type="button" className="btn btn--outline" disabled={!aufTafel(selectedTender.id) && merkliste.length >= MERKLISTE_GRENZE} onClick={() => merklisteAufnehmen(selectedTender, { suchbegriff: tenderQuery })}>{aufTafel(selectedTender.id) ? '✓ Auf Ihrer Merkliste' : 'Auf die Merkliste'}</button>
-                    </div>
-                    {!aufTafel(selectedTender.id) && merkliste.length >= MERKLISTE_GRENZE && <p>Ihre Merkliste ist voll. Entfernen Sie einen Eintrag, um weitere Nachweisstände zu speichern.</p>}
-                </div>
-            </dialog>}
-            <Prozess />
-
-            {/* ===== BLICK IN DEN PILOTBETRIEB ===== */}
-            <ProduktEinblick />
-
-            {/* ===== COMPARISON TABLE ===== */}
-            <Vergleich />
 
             {/* ===== PREISE ===== */}
             <Preise />
@@ -937,6 +971,9 @@ export default function LandingPage() {
 
             {/* ===== BRANCHEN ===== */}
             <Branchen tenderVertical={tenderVertical} setTenderVertical={setTenderVertical} />
+
+            {/* ===== COMPARISON TABLE ===== */}
+            <Vergleich />
 
             {/* ===== ERKLAERVIDEO ===== */}
             <VideoAbschnitt
@@ -966,6 +1003,6 @@ export default function LandingPage() {
 
             {/* ===== CONTACT ===== */}
             <Kontakt formData={formData} setFormData={setFormData} invalidField={invalidField} setInvalidField={setInvalidField} formStatus={formStatus} sending={sending} handleSubmit={handleSubmit} />
-        </>
+        </div>
     )
 }

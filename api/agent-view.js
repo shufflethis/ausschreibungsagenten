@@ -21,6 +21,7 @@ Deutschsprachige B2B-Plattform zum automatischen Finden und nachvollziehbaren Pr
 
 - **Quellen / Coverage:** 18 Live-Quellen — TED (alle 27 EU-Staaten), Datenservice Öffentlicher Einkauf (DE Ober- & Unterschwelle), service.bund.de, DTVP, RIB, Landes- und Regionalportale (Bayern, NRW, BW, Bremen, Sachsen, MV, Hessen, RLP, Rhein-Neckar), UK Find a Tender & Contracts Finder, US SAM.gov.
 - **Matching & GAEB:** Erklärbares Profil-Matching über CPV-Codes, Leistungsbegriffe, Ausschlüsse, Leistungsort, Auftragswert und Frist (keine Blackbox-Prozentwerte). GAEB DA XML X83/X84 wird im Pilot lesend strukturiert.
+- **KI-Unterlagenprüfung / AI document review:** Im Kundenbereich liest ein KI-Agent Vergabeunterlagen, zieht Anforderungen und Nachweise heraus und legt Aufgaben an. Er läuft mit eigenem API-Schlüssel des Kunden. Er schreibt keine Angebote und reicht nichts ein.
 - **Verticals:** Kuratiert für Fenster/Fassade/Glas/Metallbau, Architektur/Planung und Marketing/Digital; Bauleistungen insgesamt über CPV-Gruppen (Haupt-CPV 45).
 - **Datenschutz / Hosting:** Betreiberin ist die Yawusa UG (haftungsbeschränkt) in Berlin; Hosting in Deutschland, KI-Verarbeitung in der EU (Mistral AI). Geschäftsführer: Gorden Wübbe (CTO), Tobias Sander, Thilo Jansen (Agentifizierung).
 - **Preise / Pricing:** Begleitete Pilotphase aktuell kostenfrei (Zugang per Magic Link nach Abstimmung). Preisorientierung für den Regelbetrieb: Pro 149 EUR/Monat · Agent 499 EUR/Monat (höhere API-Limits, Agent API, A2A/MCP) · Verfahrensbegleitung 1.499 EUR einmalig. Details: /pricing.md.

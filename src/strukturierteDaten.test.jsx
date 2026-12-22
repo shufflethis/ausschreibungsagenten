@@ -31,6 +31,12 @@ describe('Strukturierte Daten', () => {
         expect(faq.mainEntity[0].acceptedAnswer.text).toContain('149')
     })
 
+    it('gibt FAQ-Antworten ohne Markdown-Auszeichnung aus', () => {
+        const daten = jsonLd('/', [{ frage: 'Wo?', antwort: 'Im [Vergleich](/preise#x) steht **alles** zu `X83` (Stand 2026).' }])
+        const faq = daten['@graph'].find((k) => k['@type'] === 'FAQPage')
+        expect(faq.mainEntity[0].acceptedAnswer.text).toBe('Im Vergleich steht alles zu X83 (Stand 2026).')
+    })
+
     it('laesst die FAQ weg, wenn keine Fragen uebergeben werden', () => {
         const daten = jsonLd('/agb')
         expect(daten['@graph'].some((k) => k['@type'] === 'FAQPage')).toBe(false)

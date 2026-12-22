@@ -107,6 +107,17 @@ export function tageBisFrist(frist, jetzt = new Date()) {
     return Math.floor((ziel.getTime() - jetzt.getTime()) / 86400000)
 }
 
+// Restzeit als kurzer Text mit Dringlichkeitsstufe fuer die Trefferkarte.
+// Die 13-Tage-Grenze ist dieselbe wie in fitGruende, damit Karte und
+// Begruendung nicht zwei verschiedene Urteile ueber dieselbe Frist faellen.
+export function restzeit(frist, jetzt = new Date()) {
+    const tage = tageBisFrist(frist, jetzt)
+    if (tage === null) return { text: 'Frist offen', stufe: 'offen' }
+    if (tage < 0) return { text: 'Frist abgelaufen', stufe: 'vorbei' }
+    if (tage === 0) return { text: 'Unter 24 Stunden', stufe: 'dringend' }
+    return { text: `Noch ${tage} ${tage === 1 ? 'Tag' : 'Tage'}`, stufe: tage <= 3 ? 'dringend' : tage <= 13 ? 'knapp' : 'ok' }
+}
+
 // Ordnet einen Auftragswert dem passenden EU-Schwellenwert zu. `art` ist
 // entweder ein Schluessel aus EU_SCHWELLENWERTE oder wird aus der
 // CPV-Abteilung abgeleitet: 45 sind Bauarbeiten.

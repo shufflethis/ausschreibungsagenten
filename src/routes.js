@@ -8,12 +8,12 @@ export const routes = [
     {
         path: '/',
         component: 'LandingPage',
-        title: 'Ausschreibungsagenten.de – Ausschreibungen automatisch finden',
+        title: 'Öffentliche Ausschreibungen automatisch finden | KI-Agenten',
         description:
-            'Öffentliche Ausschreibungen aus 18 Live-Quellen finden: TED, Bund, DTVP und Landesportale. Erklärbares Profil-Matching mit Begründung je Treffer.',
+            '18 Vergabequellen in einer Suche: TED, Bund, DTVP und Landesportale. Kostenlos und ohne Anmeldung, mit Restzeit und Gründen dafür und dagegen je Treffer.',
         prerender: true,
         index: true,
-        lastmod: '2026-11-22',
+        lastmod: '2026-12-22',
     },
     {
         path: '/preise',
@@ -70,28 +70,28 @@ export const routes = [
     {
         path: '/ausschreibungssuche-automatisieren',
         component: 'AusschreibungssucheAutomatisieren',
-        title: 'Ausschreibungssuche automatisieren | Ausschreibungsagenten',
+        title: 'Automatische Ausschreibungssuche: 18 Quellen, ein Suchprofil',
         description:
-            'So automatisieren Sie die Ausschreibungssuche über 18 Quellen von TED bis Landesportal: CPV-Codes, Ausschlüsse, Region und Begründung je Treffer.',
+            'Automatische Ausschreibungssuche einrichten: passende öffentliche Ausschreibungen aus TED, Bund und Ländern finden. Mit Prompt für CPV-Codes und Suchbegriffe.',
         ogImage: '/hero/ausschreibungssuche-automatisieren-laptop.webp',
         prerender: true,
         index: true,
         article: true,
         published: '2026-08-14',
-        lastmod: '2026-11-22',
+        lastmod: '2026-12-22',
     },
     {
         path: '/ki-angebot-ausschreibung',
         component: 'KiAngebotAusschreibung',
-        title: 'KI und Ausschreibungen: was beim Angebot wirklich hilft',
+        title: 'KI für Ausschreibungen: Unterlagen analysieren, mit Prompts',
         description:
-            'Wo KI bei Ausschreibungen wirklich hilft: Anforderungen prüfen, Nachweise zuordnen, Go/No-Go und GAEB X83/X84 – ohne Risiko beim Angebotstext.',
+            'Ausschreibung mit KI analysieren: Fristen, Eignung und Zuschlagskriterien aus Vergabeunterlagen lesen. Mit drei Prompts zum Kopieren und klaren Grenzen.',
         ogImage: '/hero/ki-angebot-ausschreibung-planung.webp',
         prerender: true,
         index: true,
         article: true,
         published: '2026-08-14',
-        lastmod: '2026-11-22',
+        lastmod: '2026-12-22',
     },
     {
         path: '/semantische-suche-ausschreibungen',

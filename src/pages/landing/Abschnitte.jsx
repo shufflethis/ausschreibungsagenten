@@ -1,34 +1,60 @@
 // Abschnitte der Startseite unterhalb des Sucharbeitsplatzes. Aus
-// LandingPage.jsx herausgezogen; Markup und Verhalten sind unveraendert.
+// LandingPage.jsx herausgezogen.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../../components/Icon'
 import { BRANCHEN, FAQS, FEATURES, TOOLS } from './daten'
 
+const SCHRITTE = [
+    { titel: 'Finden', text: 'Leistung, Gewerk oder Region eingeben. Die Suche läuft über alle 18 angebundenen Quellen gleichzeitig.', statt: 'jedes Vergabeportal einzeln zu öffnen' },
+    { titel: 'Prüfen', text: 'Die Entscheidungskarte zeigt, was passt, was dagegen spricht und welche Nachweise in der Bekanntmachung stehen.', statt: 'jede Bekanntmachung ganz zu lesen' },
+    { titel: 'Dranbleiben', text: 'Suche speichern. Beim nächsten Besuch sehen Sie neue Treffer, geänderte Fristen und geänderte Unterlagen.', statt: 'Änderungen von Hand zu vergleichen' },
+]
+
 export function Prozess() {
     return (
-        <section className="section workflow" id="prozess"><div className="container"><h2>Vom ersten Treffer zur klaren Entscheidung.</h2><div className="workflow__steps"><p><strong>01 · Finden</strong>Leistung und Region wählen. Direkt in den erfassten Quellen suchen.</p><p><strong>02 · Prüfen</strong>Leistungen, Risiken und Nachweise anhand der Originalangaben abgleichen.</p><p><strong>03 · Dranbleiben</strong>Suche speichern, Änderungen prüfen oder als E-Mail-Alert im Pilot übergeben.</p></div></div></section>
+        <section className="section workflow" id="prozess">
+            <div className="container">
+                <h2>So automatisieren Sie die Suche nach öffentlichen Ausschreibungen</h2>
+                <p className="workflow__antwort">
+                    Ausschreibungsagenten.de fragt 18 öffentliche Vergabequellen regelmäßig ab, darunter TED,
+                    service.bund.de, DTVP und die Landesportale. Ein Suchprofil aus CPV-Codes, Suchbegriffen,
+                    Region und Frist sortiert neue Bekanntmachungen vor. Für passende Ausschreibungen sehen Sie die
+                    Gründe und die Originalquelle.
+                </p>
+                <ol className="workflow__steps">
+                    {SCHRITTE.map((schritt) => (
+                        <li key={schritt.titel}>
+                            <h3>{schritt.titel}</h3>
+                            <p>{schritt.text}</p>
+                            <p className="workflow__statt">Statt {schritt.statt}.</p>
+                        </li>
+                    ))}
+                </ol>
+                <p className="workflow__weiter"><Link to="/ausschreibungssuche-automatisieren">Leitfaden: Automatische Ausschreibungssuche einrichten</Link></p>
+            </div>
+        </section>
     )
 }
 
 const EINBLICK_TABS = [
     {
         id: 'digest',
-        label: '1 · E-Mail-Digest & Begründung',
+        label: 'E-Mail-Digest',
         eyebrow: 'Beispielansicht · Täglicher Pilot-Digest',
         titel: 'Jeder Treffer kommt mit nachvollziehbarer Begründung statt nackter Prozentzahl',
         hinweis: 'Der E-Mail-Digest wird im begleiteten Pilot gemeinsam mit Ihrem Suchprofil abgestimmt und danach täglich oder wöchentlich zugestellt.',
     },
     {
         id: 'gaeb',
-        label: '2 · GAEB X83 / X84 Struktur',
+        label: 'GAEB X83 / X84',
         eyebrow: 'Beispielansicht · Lesende GAEB-DA-XML-Analyse',
         titel: 'Leistungsverzeichnisse in Sekunden überblicken, bevor die Kalkulation Zeit investiert',
         hinweis: 'Nur lesende Strukturierung von GAEB DA XML (X83/X84) inklusive CSV-/XLSX-Export – keine automatische Bepreisung oder Angebotsabgabe.',
     },
     {
         id: 'team',
-        label: '3 · Team-Entscheidung & Übergabe',
+        label: 'Team-Entscheidung',
         eyebrow: 'Beispielansicht · Pilot-Dashboard & Export',
         titel: 'Go/No-Go-Status, interne Notizen und strukturierter Export an einer Stelle',
         hinweis: 'Export als versioniertes JSON, CSV oder XLSX sowie optional signierter Webhook und direkter Zugriff über MCP/REST.',
@@ -42,11 +68,8 @@ export function ProduktEinblick() {
     return (
         <section className="section section--alt" id="einblick">
             <div className="container">
-                <span className="section__label">
-                    <span className="pulse"></span> Blick in den Pilotbetrieb
-                </span>
                 <h2 className="section__title">
-                    So arbeitet Ihr <span className="gradient-text">Ausschreibungsagent</span> im Alltag
+                    So arbeitet Ihr Ausschreibungsagent im Alltag
                 </h2>
                 <p className="section__subtitle">
                     Keine Blackbox-Versprechen: Sehen Sie anhand realistischer Musterdaten, wie Treffer-Digest,
@@ -88,7 +111,7 @@ export function ProduktEinblick() {
                             {aktiv === 'digest' && (
                                 <div className="preview-card">
                                     <div className="preview-card__top">
-                                        <span className="badge badge--yes">Firmen-Fit: 4 Gründe dafür · 0 Ausschlüsse</span>
+                                        <span className="badge badge--yes">Firmen-Fit: 3 Gründe dafür, 0 Ausschlüsse</span>
                                         <span>Quelle: OEFFENTLICHEVERGABE.DE</span>
                                     </div>
                                     <h4>Neubau Berufsschulzentrum – Los 14: Pfosten-Riegel-Fassade &amp; Sonnenschutz</h4>
@@ -167,11 +190,8 @@ export function Vergleich() {
     return (
         <section className="section section--alt" id="vergleich">
             <div className="container">
-                <span className="section__label section__label--amber">
-                    <span className="pulse"></span> Marktüberblick 2026
-                </span>
                 <h2 className="section__title">
-                    Alle <span className="gradient-text--amber">Ausschreibungstools</span> im Vergleich
+                    Ausschreibungstools im Vergleich
                 </h2>
                 <p className="section__subtitle">
                     Eine redaktionelle Orientierung anhand öffentlich zugänglicher Anbieterangaben. Funktionsumfang,
@@ -236,17 +256,13 @@ export function Preise() {
     return (
         <section className="section" id="preise">
             <div className="container">
-                <span className="section__label section__label--violet">
-                    <span className="pulse"></span> Preise
-                </span>
                 <h2 className="section__title">
-                    Jetzt <span className="gradient-text">kostenfrei</span> in die Pilotphase
+                    Im Pilot kostenfrei, danach mit offenen Preisen
                 </h2>
                 <p className="section__subtitle">
-                    Wir suchen aktuell weitere Partner für eine kostenfreie Pilotphase.
-                    Die durchgestrichenen Preise sind eine Orientierung für den späteren Regelbetrieb —
-                    im Pilot zahlen Sie nichts. Der Online-Checkout wird erst nach erfolgreicher
-                    Pilotphase freigeschaltet; Pilot und Vertrag werden persönlich abgestimmt.
+                    Im Pilot zahlen Sie nichts. Die durchgestrichenen Preise zeigen, womit Sie im späteren
+                    Regelbetrieb rechnen können. Ein Abo entsteht nicht automatisch; Pilot und Vertrag stimmen
+                    wir persönlich mit Ihnen ab.
                 </p>
 
                 <div className="pricing-strip">
@@ -282,26 +298,23 @@ export function Funktionen() {
     return (
         <section className="section" id="funktionen">
             <div className="container">
-                <span className="section__label section__label--violet">
-                    <span className="pulse"></span> Funktionen
-                </span>
                 <h2 className="section__title">
-                    Was unser <span className="gradient-text">Pilot-Agent</span> heute kann
+                    Was heute schon funktioniert
                 </h2>
                 <p className="section__subtitle">
-                    Der aktuelle Funktionsumfang ist bewusst konkret: öffentliche Feeds und APIs,
-                    CPV-/Regel-/Keyword-Matching, sichere Dokumentanalyse und standardisierte Exporte.
+                    Gefunden und bewertet wird nach festen, nachlesbaren Regeln. KI kommt dort zum Einsatz, wo sie
+                    Lesearbeit spart: bei den Vergabeunterlagen.
                 </p>
 
-                <div className="features-grid">
-                    {FEATURES.map((f, i) => (
-                        <div className={`glass-card ${i === 0 ? 'glass-card--featured' : ''}`} key={i}>
-                            <div className={`glass-card__icon${f.color ? ' glass-card__icon' + f.color : ''}`}><Icon name={f.icon} /></div>
-                            <h3 className="glass-card__title">{f.title}</h3>
-                            <p className="glass-card__text">{f.text}</p>
-                        </div>
+                <ul className="funktionen">
+                    {FEATURES.map((f) => (
+                        <li key={f.title}>
+                            <Icon name={f.icon} />
+                            <h3>{f.title}</h3>
+                            <p>{f.text}{f.link && <>{' '}<Link to={f.link.to}>{f.link.text}</Link></>}</p>
+                        </li>
                     ))}
-                </div>
+                </ul>
             </div>
         </section>
     )
@@ -311,36 +324,30 @@ export function Branchen({ tenderVertical, setTenderVertical }) {
     return (
         <section className="section section--alt" id="branchen">
             <div className="container">
-                <span className="section__label">
-                    <span className="pulse"></span> Branchen
-                </span>
                 <h2 className="section__title">
-                    Aktive <span className="gradient-text">Pilot-Verticals</span>
+                    Ausschreibungen nach Branche und Gewerk
                 </h2>
                 <p className="section__subtitle">
-                    Kuratiert mit eigenen Regeln: Fenster/Fassade,{' '}
-                    <Link to="/ausschreibungen-architektur">Architektur &amp; Planung</Link> und{' '}
-                    <Link to="/ausschreibungen-marketing">Marketing &amp; Digital</Link>.
-                    Bauleistungen, <Link to="/ausschreibungen-elektro-shk">Elektro &amp; SHK</Link> sowie{' '}
-                    <Link to="/ausschreibungen-it">IT &amp; Software</Link> durchsuchen Sie nach CPV-Gruppe –
-                    mehr dazu unter <Link to="/bauauftraege-finden">Bauaufträge nach Gewerk und Region</Link>.
+                    Für Fenster und Fassade, Planung sowie Marketing und Digital pflegen wir eigene Suchregeln.
+                    Alle Bauleistungen filtern Sie nach CPV-Gruppe.
                 </p>
 
                 <div className="branchen-grid">
-                    {BRANCHEN.map((b, i) => (
-                        <div className="glass-card branche-card" key={i}>
-                            <span className="branche-card__emoji"><Icon name={b.emoji} size={30} /></span>
-                            <h3 className="glass-card__title">{b.name}</h3>
-                            <p className="glass-card__text">{b.desc}</p>
+                    {BRANCHEN.map((b) => (
+                        <div className={`branche-card ${b.gewerke ? 'branche-card--gross' : ''}`} key={b.name}>
+                            <Icon name={b.icon} size={26} />
+                            <h3>{b.name}</h3>
+                            <p>{b.desc}</p>
                             {b.gewerke && (
                                 <div className="branche-card__gewerke" role="group" aria-label="Bau-Gewerk in der Suche wählen">
                                     {b.gewerke.map((g) => (
-                                        <button type="button" className="source-trigger" key={g.value} aria-pressed={tenderVertical === g.value} onClick={() => { setTenderVertical(g.value); document.getElementById('ergebnisse')?.scrollIntoView({ behavior: 'smooth' }) }}>
+                                        <button type="button" key={g.value} aria-pressed={tenderVertical === g.value} onClick={() => { setTenderVertical(g.value); document.getElementById('ergebnisse')?.scrollIntoView({ behavior: 'smooth' }) }}>
                                             {g.label.replace(/^Bau: /, '')}
                                         </button>
                                     ))}
                                 </div>
                             )}
+                            {b.links && <p className="branche-card__links">{b.links.map((l) => <Link to={l.to} key={l.to}>{l.text}</Link>)}</p>}
                         </div>
                     ))}
                 </div>
@@ -349,146 +356,135 @@ export function Branchen({ tenderVertical, setTenderVertical }) {
     )
 }
 
+const LESEPFADE = [
+    { titel: 'Suche und Software', links: [
+        ['/ausschreibungssuche-automatisieren', 'Automatische Ausschreibungssuche'],
+        ['/beste-software-automatische-ausschreibungssuche', 'Software für automatische Ausschreibungssuche im Vergleich'],
+        ['/semantische-suche-ausschreibungen', 'Semantische Suche bei Ausschreibungen'],
+        ['/ki-angebot-ausschreibung', 'KI für Ausschreibungen: Unterlagen analysieren, mit Prompts'],
+    ] },
+    { titel: 'Nach Branche', links: [
+        ['/bauauftraege-finden', 'Bauaufträge nach Gewerk und Region'],
+        ['/ausschreibungen-elektro-shk', 'Elektro, SHK und TGA'],
+        ['/ausschreibungen-architektur', 'Architektur und Ingenieurbüros'],
+        ['/ausschreibungen-it', 'IT, Software und Cloud'],
+        ['/ausschreibungen-marketing', 'Ausschreibungen für Werbeagenturen'],
+    ] },
+    { titel: 'Nach Bundesland', links: [
+        ['/ausschreibungen-nrw', 'NRW'],
+        ['/ausschreibungen-bayern', 'Bayern'],
+        ['/ausschreibungen-baden-wuerttemberg', 'Baden-Württemberg'],
+        ['/ausschreibungen-hessen', 'Hessen'],
+        ['/ausschreibungen-berlin', 'Berlin'],
+        ['/ausschreibungen-niedersachsen', 'Niedersachsen'],
+        ['/ausschreibungen-hamburg', 'Hamburg'],
+        ['/ausschreibungen-brandenburg', 'Brandenburg'],
+        ['/ausschreibungen-sachsen', 'Sachsen'],
+        ['/ausschreibungen-schleswig-holstein', 'Schleswig-Holstein'],
+        ['/ausschreibungen-saarland', 'Saarland'],
+    ], kurz: true },
+    { titel: 'Kostenlose Werkzeuge', links: [
+        ['/gaeb-viewer', 'GAEB-Viewer (X83/X84)'],
+        ['/cpv-code-suche', 'CPV-Code-Suche'],
+        ['/eu-schwellenwerte', 'EU-Schwellenwerte-Rechner 2026/2027'],
+    ] },
+    { titel: 'Zahlen, Recht und Praxis', links: [
+        ['/zahlen', 'Vergabemarkt Deutschland in Zahlen'],
+        ['/praequalifizierung-pq-vob-vol', 'Präqualifizierung (PQ-VOB und PQ-VOL)'],
+        ['/evb-it-vertrag', 'EVB-IT-Verträge'],
+    ] },
+]
+
 export function Wissen() {
     return (
         <section className="section" id="wissen">
-            <div className="container" style={{ maxWidth: '800px' }}>
-                <span className="section__label section__label--violet">
-                    <span className="pulse"></span> Wissen
-                </span>
-                <h2 className="section__title">
-                    Der vollständige Leitfaden zu <span className="gradient-text">öffentlichen Ausschreibungen</span>
-                </h2>
+            <div className="container">
+                <h2 className="section__title">Leitfaden zu öffentlichen Ausschreibungen</h2>
+                <p className="section__subtitle">Die Grundlagen in kurzen Kapiteln. Aufklappen, was Sie gerade brauchen.</p>
 
-                <div style={{ marginTop: '2rem', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Öffentliche Beschaffung in Deutschland: großer, dezentraler Markt
-                    </h3>
-                    <p>
-                        Eine häufig zitierte <a href="https://www.oecd.org/de/publications/offentliche-vergabe-in-deutschland_48df1474-de.html" target="_blank" rel="noopener noreferrer">OECD-Schätzung</a> beziffert die öffentliche Beschaffung in Deutschland auf rund 15 Prozent des Bruttoinlandsprodukts. Die <a href="https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Vergabestatistik/_inhalt.html" target="_blank" rel="noopener noreferrer">amtliche Vergabestatistik von Destatis</a> weist für 2024 199.334 gemeldete Zuschläge mit einem Volumen von 135,2 Milliarden Euro aus. Alle aufbereiteten Marktzahlen, Top-20-Branchen und Eignungskriterien-Quoten stehen auf <Link to="/zahlen">Vergabemarkt Deutschland in Zahlen</Link>.
-                    </p>
-                    <p>
-                        Genau hier liegt die Chance für Unternehmen, die Ausschreibungssuche systematisch zu unterstützen: Unser Pilot bündelt aktuell 18 Live-Quellen – von TED und service.bund.de über den Datenservice Öffentlicher Einkauf, DTVP und RIB bis zu den Landes- und Regionalportalen –, gleicht Bekanntmachungen mit einem strukturierten Firmenprofil ab und verlinkt immer auf die Originalquelle. Deutsche eVergabe und evergabe.de sind dokumentierte Ausbaupunkte.
-                    </p>
+                <div className="leitfaden">
+                    <details>
+                        <summary>Öffentliche Beschaffung in Deutschland: großer, dezentraler Markt</summary>
+                        <p>
+                            Eine häufig zitierte <a href="https://www.oecd.org/de/publications/offentliche-vergabe-in-deutschland_48df1474-de.html" target="_blank" rel="noopener noreferrer">OECD-Schätzung</a> beziffert die öffentliche Beschaffung in Deutschland auf rund 15 Prozent des Bruttoinlandsprodukts. Die <a href="https://www.destatis.de/DE/Themen/Staat/Oeffentliche-Finanzen/Vergabestatistik/_inhalt.html" target="_blank" rel="noopener noreferrer">amtliche Vergabestatistik von Destatis</a> weist für 2024 199.334 gemeldete Zuschläge mit einem Volumen von 135,2 Milliarden Euro aus. Alle aufbereiteten Marktzahlen, Top-20-Branchen und Eignungskriterien-Quoten stehen auf <Link to="/zahlen">Vergabemarkt Deutschland in Zahlen</Link>.
+                        </p>
+                        <p>
+                            Genau hier liegt die Chance für Unternehmen, die Ausschreibungssuche systematisch zu unterstützen: Unser Pilot bündelt aktuell 18 Live-Quellen – von TED und service.bund.de über den Datenservice Öffentlicher Einkauf, DTVP und RIB bis zu den Landes- und Regionalportalen –, gleicht Bekanntmachungen mit einem strukturierten Firmenprofil ab und verlinkt immer auf die Originalquelle. Deutsche eVergabe und evergabe.de sind dokumentierte Ausbaupunkte.
+                        </p>
+                    </details>
 
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Vergaberecht verstehen: Schwellenwerte und Verfahrensarten
-                    </h3>
-                    <p>
-                        Das deutsche Vergaberecht unterscheidet zwischen nationalen und EU-weiten Verfahren. Für 2026/2027 gelten je nach Auftraggeber unterschiedliche EU-Schwellenwerte, unter anderem 140.000 Euro für Liefer- und Dienstleistungen zentraler Regierungsbehörden, 216.000 Euro für andere öffentliche Auftraggeber und 5.404.000 Euro für Bauaufträge. Maßgeblich sind die <a href="https://eur-lex.europa.eu/eli/reg_del/2025/2152" target="_blank" rel="noopener noreferrer">aktuellen amtlichen EU-Werte</a> und die konkrete Vergabeunterlage.
-                    </p>
-                    <p>
-                        Die häufigsten Verfahrensarten sind das offene Verfahren (jeder kann ein Angebot abgeben), das nicht offene Verfahren (nur ausgewählte Unternehmen werden zur Angebotsabgabe aufgefordert) und das Verhandlungsverfahren (für besonders komplexe Leistungen). Ein guter Ausschreibungsagent klassifiziert die Verfahrensart automatisch und hilft Ihnen, die Anforderungen des jeweiligen Verfahrens zu verstehen.
-                    </p>
+                    <details>
+                        <summary>Vergaberecht verstehen: Schwellenwerte und Verfahrensarten</summary>
+                        <p>
+                            Das deutsche Vergaberecht unterscheidet zwischen nationalen und EU-weiten Verfahren. Für 2026/2027 gelten je nach Auftraggeber unterschiedliche EU-Schwellenwerte, unter anderem 140.000 Euro für Liefer- und Dienstleistungen zentraler Regierungsbehörden, 216.000 Euro für andere öffentliche Auftraggeber und 5.404.000 Euro für Bauaufträge. Maßgeblich sind die <a href="https://eur-lex.europa.eu/eli/reg_del/2025/2152" target="_blank" rel="noopener noreferrer">aktuellen amtlichen EU-Werte</a> und die konkrete Vergabeunterlage.
+                        </p>
+                        <p>
+                            Die häufigsten Verfahrensarten sind das offene Verfahren (jeder kann ein Angebot abgeben), das nicht offene Verfahren (nur ausgewählte Unternehmen werden zur Angebotsabgabe aufgefordert) und das Verhandlungsverfahren (für besonders komplexe Leistungen). Ein guter Ausschreibungsagent klassifiziert die Verfahrensart automatisch und hilft Ihnen, die Anforderungen des jeweiligen Verfahrens zu verstehen.
+                        </p>
+                    </details>
 
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Die Rolle der Künstlichen Intelligenz in der Ausschreibungssuche
-                    </h3>
-                    <p>
-                        Traditionelle Ausschreibungstools arbeiten mit Keyword-basierten Suchfiltern – Sie geben Begriffe wie „Sanitärinstallation" oder „IT-Sicherheitsberatung" ein und erhalten eine Liste aller Treffer. Das Problem: Ausschreibungstexte verwenden oft unterschiedliche Formulierungen für die gleiche Leistung. „Sanitärtechnische Anlagen" statt „Sanitärinstallation", „Cyber Security Consulting" statt „IT-Sicherheitsberatung".
-                    </p>
-                    <p>
-                        Unser aktueller Agent löst das transparent mit CPV-Klassifikation, positiven und negativen Begriffen sowie Regeln für Region, Auftragswert und Frist. Das ist nachvollziehbar und gut prüfbar. Semantische Modelle können später ergänzt werden, werden aber nicht als bereits produktiver Funktionsumfang ausgegeben.
-                    </p>
+                    <details>
+                        <summary>Die Rolle der Künstlichen Intelligenz in der Ausschreibungssuche</summary>
+                        <p>
+                            Traditionelle Ausschreibungstools arbeiten mit Keyword-basierten Suchfiltern – Sie geben Begriffe wie „Sanitärinstallation" oder „IT-Sicherheitsberatung" ein und erhalten eine Liste aller Treffer. Das Problem: Ausschreibungstexte verwenden oft unterschiedliche Formulierungen für die gleiche Leistung. „Sanitärtechnische Anlagen" statt „Sanitärinstallation", „Cyber Security Consulting" statt „IT-Sicherheitsberatung".
+                        </p>
+                        <p>
+                            Unser aktueller Agent löst das transparent mit CPV-Klassifikation, positiven und negativen Begriffen sowie Regeln für Region, Auftragswert und Frist. Das ist nachvollziehbar und gut prüfbar. Semantische Modelle können später ergänzt werden, werden aber nicht als bereits produktiver Funktionsumfang ausgegeben.
+                        </p>
+                    </details>
 
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Datenschutz und KI: bewusst europäisch
-                    </h3>
-                    <p>
-                        Wer Vergabeunterlagen, Firmenprofile und Angebotsstrategien in ein Werkzeug legt, gibt
-                        mehr preis als eine E-Mail-Adresse. Deshalb gilt bei uns: Die Plattform wird in
-                        Deutschland gehostet, und wo KI-Modelle zum Einsatz kommen, laufen sie bei europäischen
-                        Anbietern innerhalb der Europäischen Union – aktuell Mistral AI. Ihre Daten verlassen
-                        die EU nicht, und es findet keine Verarbeitung bei US-Hyperscalern statt.
-                    </p>
-                    <p>
-                        Das ist nicht nur eine Rechtsfrage nach DSGVO, sondern auch eine Vertrauensfrage:
-                        Suchprofile verraten, welche Aufträge ein Unternehmen sucht und welche es ausschließt.
-                        Diese Information gehört nicht in fremde Jurisdiktionen.
-                    </p>
+                    <details>
+                        <summary>Datenschutz und KI: bewusst europäisch</summary>
+                        <p>
+                            Wer Vergabeunterlagen, Firmenprofile und Angebotsstrategien in ein Werkzeug legt, gibt
+                            mehr preis als eine E-Mail-Adresse. Deshalb gilt bei uns: Die Plattform wird in
+                            Deutschland gehostet, und wo KI-Modelle zum Einsatz kommen, laufen sie bei europäischen
+                            Anbietern innerhalb der Europäischen Union – aktuell Mistral AI. Ihre Daten verlassen
+                            die EU nicht, und es findet keine Verarbeitung bei US-Hyperscalern statt.
+                        </p>
+                        <p>
+                            Das ist nicht nur eine Rechtsfrage nach DSGVO, sondern auch eine Vertrauensfrage:
+                            Suchprofile verraten, welche Aufträge ein Unternehmen sucht und welche es ausschließt.
+                            Diese Information gehört nicht in fremde Jurisdiktionen.
+                        </p>
+                    </details>
 
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Vom Treffer zum Team: Merkliste, Notizen und Export
-                    </h3>
-                    <p>
-                        Eine gefundene Ausschreibung ist erst der Anfang. Im Pilot-Dashboard behalten Sie den
-                        Überblick: Jeder Treffer zeigt Auftraggeber, Leistungsort, Frist, geschätzten Wert,
-                        die einzelnen Match-Gründe und die Originalquelle. Status und interne Notizen machen
-                        den Vorgang im Team bearbeitbar – vom ersten Fund bis zur Go/No-Go-Entscheidung.
-                    </p>
-                    <p>
-                        Für Kollegen ohne Zugang, für das Archiv oder für die Übergabe an ein ERP exportieren
-                        Sie Treffer als versioniertes JSON, CSV oder XLSX. Ein signierter Webhook ist
-                        konfigurierbar; konkrete ERP-Connectoren folgen erst nach Herstellerklärung – auch das
-                        kennzeichnen wir bewusst als Ausbau statt als Versprechen.
-                    </p>
+                    <details>
+                        <summary>Vom Treffer zum Team: Merkliste, Notizen und Export</summary>
+                        <p>
+                            Eine gefundene Ausschreibung ist erst der Anfang. Im Pilot-Dashboard behalten Sie den
+                            Überblick: Jeder Treffer zeigt Auftraggeber, Leistungsort, Frist, geschätzten Wert,
+                            die einzelnen Match-Gründe und die Originalquelle. Status und interne Notizen machen
+                            den Vorgang im Team bearbeitbar – vom ersten Fund bis zur Go/No-Go-Entscheidung.
+                        </p>
+                        <p>
+                            Für Kollegen ohne Zugang, für das Archiv oder für die Übergabe an ein ERP exportieren
+                            Sie Treffer als versioniertes JSON, CSV oder XLSX. Ein signierter Webhook ist
+                            konfigurierbar; konkrete ERP-Connectoren folgen erst nach Herstellerklärung – auch das
+                            kennzeichnen wir bewusst als Ausbau statt als Versprechen.
+                        </p>
+                    </details>
 
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Tipps für eine erfolgreiche Angebotsabgabe
-                    </h3>
-                    <p>
-                        Die beste Ausschreibung nützt nichts, wenn das Angebot nicht überzeugt. Die häufigsten
-                        Ausschlussgründe sind formal, nicht inhaltlich: nicht belegte Eignungskriterien, ein
-                        unvollständig bepreistes Leistungsverzeichnis, versäumte Fristen, ungenutzte Nebenangebote
-                        und Unklarheiten, die niemand per Bieterfrage geklärt hat. Ausführlich stehen die fünf
-                        Punkte auf <Link to="/ki-angebot-ausschreibung">KI und Angebot</Link>.
-                    </p>
-
-                    <h3 style={{ color: 'var(--text-heading)', fontSize: 'var(--font-size-xl)', marginBottom: '1rem', marginTop: '2rem' }}>
-                        Zum Weiterlesen
-                    </h3>
-                    <ul className="inhalt__liste">
-                        <li>
-                            <Link to="/ausschreibungssuche-automatisieren">Ausschreibungssuche automatisieren</Link>{' '}
-                            – welche Portalebenen es gibt, was beim Profil zählt und woran sich eine brauchbare Lösung erkennen lässt.
-                        </li>
-                        <li>
-                            <Link to="/beste-software-automatische-ausschreibungssuche">Beste Software für automatische Ausschreibungssuche</Link>{' '}
-                            – Einordnung nach Use Case: DTAD, Vergabepilot, Patterno, TED, ibau, subreport und Ausschreibungsagenten.de.
-                        </li>
-                        <li>
-                            <Link to="/bauauftraege-finden">Bauaufträge nach Gewerk und Region finden</Link>{' '}
-                            – CPV-Gruppen von Hochbau bis Elektro/SHK, Leistungsort und Fachlose.
-                        </li>
-                        <li>
-                            <Link to="/ki-angebot-ausschreibung">KI und Angebot</Link>{' '}
-                            – wobei maschinelle Unterstützung beim Angebot tatsächlich hilft und wo die Grenze liegt.
-                        </li>
-                        <li>
-                            <Link to="/semantische-suche-ausschreibungen">Semantische Suche bei Ausschreibungen</Link>{' '}
-                            – was der Begriff meint und warum wir stattdessen mit begründbaren Regeln arbeiten.
-                        </li>
-                        <li>
-                            <Link to="/zahlen">Vergabemarkt Deutschland in Zahlen</Link>{' '}
-                            – 88.817 EU-Verfahren nach CPV-Division und Eignungskriterien-Auswertung mit Methodik.
-                        </li>
-                        <li>
-                            Kostenlose Werkzeuge:{' '}
-                            <Link to="/gaeb-viewer">GAEB-Viewer (X83/X84)</Link> ·{' '}
-                            <Link to="/cpv-code-suche">CPV-Code-Suche</Link> ·{' '}
-                            <Link to="/eu-schwellenwerte">EU-Schwellenwerte-Rechner 2026/2027</Link>.
-                        </li>
-                        <li>
-                            Nach Bundesland:{' '}
-                            <Link to="/ausschreibungen-nrw">NRW</Link> ·{' '}
-                            <Link to="/ausschreibungen-bayern">Bayern</Link> ·{' '}
-                            <Link to="/ausschreibungen-baden-wuerttemberg">Baden-Württemberg</Link> ·{' '}
-                            <Link to="/ausschreibungen-hessen">Hessen</Link> ·{' '}
-                            <Link to="/ausschreibungen-berlin">Berlin</Link> ·{' '}
-                            <Link to="/ausschreibungen-niedersachsen">Niedersachsen</Link> ·{' '}
-                            <Link to="/ausschreibungen-hamburg">Hamburg</Link> ·{' '}
-                            <Link to="/ausschreibungen-brandenburg">Brandenburg</Link> ·{' '}
-                            <Link to="/ausschreibungen-sachsen">Sachsen</Link> ·{' '}
-                            <Link to="/ausschreibungen-schleswig-holstein">Schleswig-Holstein</Link> ·{' '}
-                            <Link to="/ausschreibungen-saarland">Saarland</Link>.
-                        </li>
-                        <li>
-                            Vergaberecht &amp; Praxis:{' '}
-                            <Link to="/praequalifizierung-pq-vob-vol">Präqualifizierung (PQ-VOB &amp; PQ-VOL)</Link> ·{' '}
-                            <Link to="/evb-it-vertrag">EVB-IT-Verträge bei IT-Ausschreibungen</Link>.
-                        </li>
-                    </ul>
+                    <details>
+                        <summary>Tipps für eine erfolgreiche Angebotsabgabe</summary>
+                        <p>
+                            Die beste Ausschreibung nützt nichts, wenn das Angebot nicht überzeugt. Die häufigsten
+                            Ausschlussgründe sind formal, nicht inhaltlich: nicht belegte Eignungskriterien, ein
+                            unvollständig bepreistes Leistungsverzeichnis, versäumte Fristen, ungenutzte Nebenangebote
+                            und Unklarheiten, die niemand per Bieterfrage geklärt hat. Ausführlich stehen die fünf
+                            Punkte auf <Link to="/ki-angebot-ausschreibung">KI und Angebot</Link>.
+                        </p>
+                    </details>
                 </div>
+
+                <nav className="lesepfade" aria-label="Weiterführende Seiten">
+                    {LESEPFADE.map((pfad) => (
+                        <div className={pfad.kurz ? 'lesepfade__kurz' : ''} key={pfad.titel}>
+                            <h3>{pfad.titel}</h3>
+                            <ul>{pfad.links.map(([to, text]) => <li key={to}><Link to={to}>{text}</Link></li>)}</ul>
+                        </div>
+                    ))}
+                </nav>
             </div>
         </section>
     )
@@ -499,33 +495,24 @@ export function Faq() {
     return (
         <section className="section section--alt" id="faq">
             <div className="container">
-                <span className="section__label">
-                    <span className="pulse"></span> Häufige Fragen
-                </span>
-                <h2 className="section__title" style={{ textAlign: 'center' }}>
-                    FAQ – Alles über <span className="gradient-text">Ausschreibungsagenten</span>
-                </h2>
-                <p className="section__subtitle" style={{ textAlign: 'center', margin: '0 auto' }}>
-                    Die wichtigsten Fragen und Antworten rund um öffentliche Ausschreibungen,
-                    KI-Agenten und die richtige Tool-Auswahl.
-                </p>
+                <h2 className="section__title">Häufige Fragen</h2>
 
                 <div className="faq-list">
                     {FAQS.map((faq, i) => (
                         <div className={`faq-item ${openFaq === i ? 'faq-item--open' : ''}`} key={i}>
-                            <button className="faq-item__question" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                            <button type="button" className="faq-item__question" aria-expanded={openFaq === i} aria-controls={`faq-antwort-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}>
                                 {faq.q}
-                                <span className="arrow">▼</span>
+                                <span className="arrow" aria-hidden="true">▼</span>
                             </button>
-                            <div className="faq-item__answer">
+                            <div className="faq-item__answer" id={`faq-antwort-${i}`}>
                                 <p>{faq.a}</p>
                             </div>
                         </div>
                     ))}
                 </div>
 
-                <p style={{ textAlign: 'center', marginTop: '2rem', color: 'var(--text-secondary)', fontSize: 'var(--font-size-sm)' }}>
-                    <Link to="/faq">Alle häufigen Fragen nach Themen geordnet (Quellen, EU-Datenschutz, Preise &amp; Abgrenzung) →</Link>
+                <p style={{ marginTop: '2rem', color: 'var(--text-secondary)', fontSize: 'var(--font-size-sm)' }}>
+                    <Link to="/faq">Alle Fragen nach Themen: Quellen, EU-Datenschutz, Preise und Abgrenzung</Link>
                 </p>
             </div>
         </section>
@@ -536,16 +523,12 @@ export function Kontakt({ formData, setFormData, invalidField, setInvalidField, 
     return (
         <section className="section section--alt" id="kontakt">
             <div className="container">
-                <span className="section__label section__label--violet">
-                    <span className="pulse"></span> Kontakt
-                </span>
                 <h2 className="section__title">
-                    Lassen Sie uns über <span className="gradient-text">Ihre Ausschreibungsstrategie</span> sprechen
+                    Sprechen Sie mit uns
                 </h2>
                 <p className="section__subtitle">
-                    Ob Beratung zur Tool-Auswahl, individuelle Agenten-Konfiguration oder
-                    Enterprise-Lösungen – wir helfen Ihnen, das Maximum aus öffentlichen
-                    Ausschreibungen herauszuholen.
+                    Zu einer konkreten Ausschreibung, zur Einrichtung Ihres Suchprofils oder zur Anbindung an Ihre
+                    Systeme. Es antwortet ein Mensch aus unserem Team in Berlin.
                 </p>
 
                 <div className="contact-grid">
@@ -670,10 +653,6 @@ export function Kontakt({ formData, setFormData, invalidField, setInvalidField, 
                         <div className="glass-card contact-info__item">
                             <h3><Icon name="zap" size={18} /> Antwortzeit</h3>
                             <p>In der Regel antworten wir innerhalb von 24 Stunden an Werktagen.</p>
-                        </div>
-                        <div className="glass-card contact-info__item">
-                            <h3><Icon name="target" size={18} /> Für wen?</h3>
-                            <p>Handwerk, Bau, IT, Beratung, Facility Management und alle Unternehmen, die öffentliche Aufträge gewinnen möchten.</p>
                         </div>
                     </div>
                 </div>
