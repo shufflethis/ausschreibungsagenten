@@ -27,9 +27,9 @@ export default function Login() {
                     <h2>So geht es weiter</h2>
                     <ol>
                         <li>Sie bekommen eine E-Mail mit Ihrem Anmeldelink. Er ist 15 Minuten gültig.</li>
-                        <li>Öffnen Sie den Link auf dem Gerät, mit dem Sie arbeiten möchten.</li>
-                        <li>Bestätigen Sie die Anmeldung mit einem Klick, und Ihr Dashboard öffnet sich.</li>
+                        <li>Öffnen Sie den Link in diesem Browser. Sie sind dann direkt angemeldet, und Ihr Dashboard öffnet sich.</li>
                     </ol>
+                    <p>Auf einem anderen Gerät bestätigen Sie die Anmeldung noch mit einem Klick.</p>
                     <h2>Noch kein Zugang?</h2>
                     <p>In der Pilotphase richten wir Ihren Zugang persönlich und kostenfrei ein.</p>
                     <p className="account-entry__links"><Link to="/#profil">Pilotzugang anfragen</Link><Link to="/#suche">Ohne Anmeldung suchen</Link></p>

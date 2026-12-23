@@ -11,7 +11,8 @@ export default function CheckEmail() {
                     <h1 className="section__title">Postfach prüfen</h1>
                     <p className="section__subtitle">
                         Falls ein aktiver Zugang besteht, wurde ein Anmeldelink versendet. Öffnen Sie die E-Mail
-                        und klicken Sie auf den Link. Auf der folgenden Seite bestätigen Sie die Anmeldung.
+                        und klicken Sie auf den Link. In diesem Browser sind Sie damit angemeldet, auf einem anderen
+                        Gerät bestätigen Sie die Anmeldung noch mit einem Klick.
                     </p>
                     <p className="account-entry__note">
                         Keine E-Mail erhalten? Prüfen Sie den Spam-Ordner und ob die Adresse stimmt. Nach einigen

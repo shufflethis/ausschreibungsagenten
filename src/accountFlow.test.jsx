@@ -36,7 +36,7 @@ describe('Kundenzugang', () => {
                 'https://app.ausschreibungsagenten.de/auth/magic#token=test-token&next=%2Fapp',
             )
         })
-        expect(screen.getByText(/mit einem Klick ab/i)).toBeInTheDocument()
+        expect(screen.getByText(/zur Anmeldung weitergeleitet/i)).toBeInTheDocument()
     })
 
     it('leitet geschützte Konto- und Abrechnungsrouten zur App weiter', async () => {

@@ -30,8 +30,8 @@ export default function MagicHandoff({ expired = false, onRedirect = browserRedi
         <section className="section account-entry"><div className="container"><div className="account-entry__card">
             <Seo path="/anmeldung-bestaetigen" />
             <h1 className="section__title">Anmeldung bestätigen</h1>
-            <p className="section__subtitle">Sie werden zur Bestätigungsseite weitergeleitet. Dort schließen Sie die Anmeldung mit einem Klick ab.</p>
-            <a className="btn btn--primary" href={destination}>Bestätigungsseite öffnen</a>
+            <p className="section__subtitle">Sie werden zur Anmeldung weitergeleitet. Falls nichts passiert, öffnen Sie sie über den Knopf.</p>
+            <a className="btn btn--primary" href={destination}>Weiter zur Anmeldung</a>
         </div></div></section>
     )
 }

@@ -1559,8 +1559,9 @@ img {
 
 .account-entry__lead { margin: 0.5rem 0 1.5rem; color: #b5c3d8; }
 .account-entry__aside h2 { margin-bottom: 0.75rem; color: var(--text-heading); font-size: var(--font-size-lg); }
-.account-entry__aside ol + h2 { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--glass-border-hover); }
+.account-entry__aside h2:not(:first-child) { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--glass-border-hover); }
 .account-entry__aside :is(p, li) { color: #b5c3d8; line-height: 1.6; }
+.account-entry__aside ol + p { margin-top: 1rem; }
 
 .account-entry__aside ol {
     display: grid;
