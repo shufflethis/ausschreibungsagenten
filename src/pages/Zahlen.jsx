@@ -57,6 +57,15 @@ const topKategorien = [
     { cpv: '77', name: 'Land-, Forst- und Gartenbau', n: 1284 },
 ]
 
+// BMWE, Vergabestatistik Gesamtjahr 2024, Abbildungen 1.5 und 2.3 (Summen je
+// Kategorie über alle Auftraggeberebenen, gerundet). Unterschwelle = 1.5 minus 2.3.
+const angeboteJeVergabe = [
+    { angebote: 'Ein Angebot', ober: 32, unter: 22 },
+    { angebote: '2 bis 3 Angebote', ober: 32, unter: 28 },
+    { angebote: '4 oder mehr Angebote', ober: 35, unter: 28 },
+    { angebote: 'Keine Angabe', ober: 1, unter: 22 },
+]
+
 const faq = [
     {
         frage: 'Wie groß ist der öffentliche Beschaffungsmarkt in Deutschland?',
@@ -74,9 +83,14 @@ const faq = [
             'Rund 88 Prozent der in der Vergabestatistik 2024 gemeldeten Verfahren liegen unterhalb der EU-Schwellenwerte und werden damit nur national ausgeschrieben. Beim Volumen kehrt sich das Bild um: Etwa drei Viertel des gemeldeten Auftragswerts entfallen auf die vergleichsweise wenigen oberschwelligen, EU-weit ausgeschriebenen Verfahren.',
     },
     {
+        frage: 'Wie hoch ist die Erfolgsquote bei öffentlichen Ausschreibungen?',
+        antwort:
+            'Eine amtliche Erfolgsquote je Bieter gibt es nicht. Die Vergabestatistik des Bundes erfasst aber, wie viele Angebote je Vergabe eingingen: 2024 lag bei 32 Prozent der oberschwelligen Vergaben nur ein Angebot vor, bei weiteren 32 Prozent waren es 2 bis 3 und bei 35 Prozent 4 oder mehr. Ihre eigene Quote berechnen Sie so: erhaltene Zuschläge geteilt durch abgegebene Angebote, mal 100.',
+    },
+    {
         frage: 'Woher stammen die Zahlen auf dieser Seite?',
         antwort:
-            'Aus drei Quellen: der amtlichen Vergabestatistik des Statistischen Bundesamts (Berichtsjahr 2024), der OECD-Studie zur öffentlichen Vergabe in Deutschland (2019) und einer eigenen, reproduzierbaren Abfrage der offiziellen TED-API der EU über zwölf Monate. Jede Zahl ist mit Quelle und Datenstand ausgewiesen; eigene Abfragen sind mit ihren Parametern dokumentiert.',
+            'Aus der amtlichen Vergabestatistik (Statistisches Bundesamt und Bericht des Bundeswirtschaftsministeriums, Berichtsjahr 2024), der OECD-Studie zur öffentlichen Vergabe in Deutschland (2019), einer eigenen, reproduzierbaren Abfrage der offiziellen TED-API der EU über zwölf Monate und einer eigenen Auswertung von Eignungskriterien. Jede Zahl ist mit Quelle und Datenstand ausgewiesen; eigene Abfragen sind mit ihren Parametern dokumentiert.',
     },
 ]
 
@@ -235,6 +249,65 @@ export default function Zahlen() {
                 </div>
             </section>
 
+            <section className="section" id="erfolgsquote">
+                <div className="container">
+                    <span className="section__label">
+                        <span className="pulse"></span> Wettbewerb je Vergabe
+                    </span>
+                    <h2 className="section__title">
+                        Erfolgsquote bei Ausschreibungen: <span className="gradient-text">wie viele Angebote eingehen</span>
+                    </h2>
+                    <p className="section__subtitle">
+                        Eine amtliche Erfolgsquote je Bieter gibt es nicht. Die Vergabestatistik zeigt aber,
+                        wie viele Angebote je Vergabe eingingen: 2024 lag bei 32 Prozent der 23.592
+                        oberschwelligen Vergaben nur ein einziges Angebot vor, bei 35 Prozent waren es 4 oder mehr.
+                    </p>
+
+                    <div className="table-scroll">
+                        <table className="zahlen-tabelle">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Eingegangene Angebote</th>
+                                    <th scope="col" className="zahlen-tabelle__zahl">Oberschwelle</th>
+                                    <th scope="col" className="zahlen-tabelle__zahl">Unterschwelle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {angeboteJeVergabe.map((zeile) => (
+                                    <tr key={zeile.angebote}>
+                                        <td><strong>{zeile.angebote}</strong></td>
+                                        <td className="zahlen-tabelle__zahl">{zeile.ober} %</td>
+                                        <td className="zahlen-tabelle__zahl">{zeile.unter} %</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p className="muted zahlen-fussnote">
+                        Quelle: BMWE, Vergabestatistik Gesamtjahr 2024, eigene Summierung über alle
+                        Auftraggeberebenen, gerundet. In der Unterschwelle ist die Angabe freiwillig; diese
+                        Spalte ist deshalb nur eingeschränkt aussagekräftig.
+                    </p>
+
+                    <div className="glass-card" style={{ maxWidth: '860px', marginTop: '2rem' }}>
+                        <h3 className="glass-card__title">Eigene Erfolgsquote berechnen</h3>
+                        <p className="glass-card__text">
+                            Erhaltene Zuschläge geteilt durch abgegebene Angebote, mal 100. Rechenbeispiel:
+                            3 Zuschläge aus 20 Angeboten ergeben 15 Prozent. Zum Vergleich hilft die Zahl der
+                            Mitbewerber: Bei 4 gleich starken Angeboten läge die rein rechnerische Chance bei
+                            25 Prozent. Das ist Arithmetik, keine Prognose, denn über den Zuschlag entscheiden
+                            Eignung, Preis und Zuschlagskriterien.
+                        </p>
+                        <p className="glass-card__text">
+                            Aussagekräftiger wird die Quote getrennt nach Gewerk, Auftragswert und Auftraggeber.
+                            So sehen Sie, welche Verfahren den Aufwand wert sind. Die Vorauswahl nach festen
+                            Kriterien beschreibt der Leitfaden{' '}
+                            <Link to="/ausschreibungssuche-automatisieren">Automatische Ausschreibungssuche</Link>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
             <section className="section section--alt">
                 <div className="container">
                     <span className="section__label">
@@ -308,6 +381,12 @@ export default function Zahlen() {
                                     Statistisches Bundesamt: Vergabestatistik
                                 </a>{' '}
                                 — 199.334 Vergaben mit 135,2 Mrd. € Volumen im Berichtsjahr 2024. Meldepflicht ab 25.000 € Auftragswert.
+                            </li>
+                            <li>
+                                <a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Publikationen/Wirtschaft/vergabestatistik-gesamtjahr-2024.html" target="_blank" rel="noopener noreferrer">
+                                    Bundesministerium für Wirtschaft und Energie: Vergabestatistik, Bericht für das Gesamtjahr 2024
+                                </a>{': '}
+                                Anzahl der Angebote je Vergabe (Abbildungen 1.5, 2.3 und 3.3).
                             </li>
                             <li>
                                 <a href="https://blog.cosinex.de/2026/05/22/vergabestatistik-2021-2024-auswertung/" target="_blank" rel="noopener noreferrer">
