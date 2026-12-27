@@ -211,7 +211,13 @@ export default function Status() {
                         <Link to="/ausschreibungen-bayern">Bayern</Link> ·{' '}
                         <Link to="/ausschreibungen-baden-wuerttemberg">Baden-Württemberg</Link> ·{' '}
                         <Link to="/ausschreibungen-hessen">Hessen</Link> ·{' '}
-                        <Link to="/ausschreibungen-berlin">Berlin</Link>
+                        <Link to="/ausschreibungen-berlin">Berlin</Link> ·{' '}
+                        <Link to="/ausschreibungen-niedersachsen">Niedersachsen</Link> ·{' '}
+                        <Link to="/ausschreibungen-hamburg">Hamburg</Link> ·{' '}
+                        <Link to="/ausschreibungen-brandenburg">Brandenburg</Link> ·{' '}
+                        <Link to="/ausschreibungen-sachsen">Sachsen</Link> ·{' '}
+                        <Link to="/ausschreibungen-schleswig-holstein">Schleswig-Holstein</Link> ·{' '}
+                        <Link to="/ausschreibungen-saarland">Saarland</Link>
                     </p>
                 </div>
             </section>

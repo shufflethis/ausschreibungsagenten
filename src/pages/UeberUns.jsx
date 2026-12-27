@@ -121,7 +121,7 @@ export default function UeberUns() {
                     </p>
                     <div className="about-hero__actions">
                         <a href="mailto:hi@ausschreibungsagenten.de" className="btn btn--primary">Mit uns sprechen →</a>
-                        <Link to="/#suche" className="btn btn--outline">Live-Suche ansehen</Link>
+                        <Link to="/#suche" className="btn btn--outline">Live-Ausschreibungssuche öffnen</Link>
                     </div>
                 </div>
             </section>

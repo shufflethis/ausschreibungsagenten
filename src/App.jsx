@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollRestoration from './components/ScrollRestoration'
 import PartnerHinweis from './components/PartnerHinweis'
+import TierUplinkSection from './components/TierUplinkSection'
 import { routes } from './routes'
 
 // `seiten` ordnet Manifest-Schluessel einem Element zu: auf dem Server und
@@ -28,6 +29,7 @@ export default function App({ seiten }) {
                         ))}
                     </Routes>
                 </Suspense>
+                <TierUplinkSection />
             </main>
             <Footer />
             <PartnerHinweis />

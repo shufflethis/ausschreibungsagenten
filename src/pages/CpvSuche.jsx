@@ -25,7 +25,7 @@ const CPV_FAQS = [
     {
         frage: 'Wie finde ich aktuelle Ausschreibungen zu meinem CPV-Code?',
         antwort:
-            'Klicken Sie in der Tabelle oben neben dem passenden CPV-Code auf „Ausschreibungen suchen“. Die Live-Suche von Ausschreibungsagenten.de öffnet direkt passende Bekanntmachungen aus 18 angebundenen Quellen in Deutschland, der EU, Großbritannien und den USA.',
+            'Klicken Sie in der Tabelle oben neben dem passenden CPV-Code auf den Link „CPV … live suchen“. Die Live-Suche von Ausschreibungsagenten.de öffnet direkt passende Bekanntmachungen aus 18 angebundenen Quellen in Deutschland, der EU, Großbritannien und den USA.',
     },
 ]
 
@@ -127,7 +127,7 @@ export default function CpvSuche() {
                                                 to={suchZiel(eintrag)}
                                                 onClick={() => trackEvent('CPV-Live-Suche-Geklickt', { cpv: eintrag.code })}
                                             >
-                                                Ausschreibungen suchen →
+                                                CPV {eintrag.code} live suchen →
                                             </Link>
                                         </td>
                                     </tr>

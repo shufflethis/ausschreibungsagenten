@@ -102,7 +102,7 @@ Nenne außerdem die Frist für Bieterfragen und den vorgeschriebenen Weg.`,
             titel: 'Wo KI im Ausschreibungsprozess Zeit spart',
             absaetze: [
                 'Die zeitraubende Arbeit steckt vor dem Schreiben. Vergabeunterlagen umfassen oft hunderte Seiten in vielen Dokumenten. Daraus die eigentlichen Anforderungen herauszuziehen ist mühsam, folgt aber jedes Mal demselben Muster. Dafür eignet sich künstliche Intelligenz.',
-                'Der zweite Hebel ist der Abgleich mit dem, was Sie ohnehin haben. Wer Referenzen, Umsatzangaben, Versicherungsnachweise und Zertifikate einmal geordnet ablegt, kann jede neue Ausschreibung dagegen halten: Was ist vorhanden, was fehlt, was ist abgelaufen? Wie häufig diese Nachweise in EU-Verfahren gefordert werden, zeigt unsere [Korpus-Auswertung unter Zahlen & Statistik](/zahlen).',
+                'Der zweite Hebel ist der Abgleich mit dem, was Sie ohnehin haben. Wer Referenzen, Umsatzangaben, Versicherungsnachweise und Zertifikate einmal geordnet ablegt oder über eine [Präqualifizierung (PQ-VOB, PQ-VOL & ULV)](/praequalifizierung-pq-vob-vol) zentral hinterlegt, kann jede neue Ausschreibung dagegen halten: Was ist vorhanden, was fehlt, was ist abgelaufen? Wie häufig diese Nachweise in EU-Verfahren gefordert werden, zeigt unsere [Korpus-Auswertung unter Zahlen & Statistik](/zahlen).',
                 'Um passende öffentliche Ausschreibungen zu finden, braucht es dagegen nicht zwingend KI. Hier zählen gut abgedeckte Vergabeportale und ein sauberes Suchprofil, siehe [Automatische Ausschreibungssuche](/ausschreibungssuche-automatisieren).',
             ],
         },

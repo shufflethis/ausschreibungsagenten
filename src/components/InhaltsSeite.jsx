@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { routeByPath } from '../routes'
+import { tierUplinkZielPfade } from '../data/tierLinks'
 import { trackEvent } from '../lib/tracking'
 import Seo from './Seo'
 
@@ -99,6 +100,10 @@ export default function InhaltsSeite({ seite }) {
 
     const route = routeByPath(seite.path)
     const aktualisiertText = formatDatum(route?.lastmod)
+    const uplinkZiele = tierUplinkZielPfade(seite.path)
+    const verbleibendeVerweise = (seite.querverweise ?? []).filter(
+        (verweis) => !uplinkZiele.has(verweis.path),
+    )
 
     // Query vor Fragment, nicht umgekehrt: "/#profil?thema=..." macht die
     // gesamte Zeichenkette zum Ankernamen, der Browser findet kein Element
@@ -239,11 +244,11 @@ export default function InhaltsSeite({ seite }) {
                         )}
                     </section>
 
-                    {seite.querverweise?.length ? (
-                        <nav className="inhalt__verweise" aria-label="Weiterführend">
-                            <h2>Weiterführend</h2>
+                    {verbleibendeVerweise.length ? (
+                        <section className="inhalt__verweise" aria-labelledby="inhalt-verweise-titel">
+                            <h2 id="inhalt-verweise-titel">Weiterführend</h2>
                             <ul>
-                                {seite.querverweise.map((verweis) => (
+                                {verbleibendeVerweise.map((verweis) => (
                                     <li key={verweis.path}>
                                         <Link
                                             to={verweis.path}
@@ -254,7 +259,7 @@ export default function InhaltsSeite({ seite }) {
                                     </li>
                                 ))}
                             </ul>
-                        </nav>
+                        </section>
                     ) : null}
                 </div>
             </article>

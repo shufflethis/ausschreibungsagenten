@@ -273,7 +273,9 @@ export default function Zahlen() {
                         Methodik: deterministische mehrsprachige Musterprüfung auf den im Feld{' '}
                         <code>selection_criteria</code> veröffentlichten Klartexten (n = {nf.format(EIGNUNG_STICHPROBE)}, ohne KI-Schätzung).
                         Warum fehlende Nachweise der häufigste formale Ausschlussgrund sind:{' '}
-                        <Link to="/ki-angebot-ausschreibung">KI und Angebot bei Ausschreibungen</Link>.
+                        <Link to="/ki-angebot-ausschreibung">KI und Angebot bei Ausschreibungen</Link>. Wie Sie
+                        wiederkehrende Nachweise einmal zentral hinterlegen:{' '}
+                        <Link to="/praequalifizierung-pq-vob-vol">Präqualifizierung (PQ-VOB, PQ-VOL &amp; ULV)</Link>.
                     </p>
                 </div>
             </section>

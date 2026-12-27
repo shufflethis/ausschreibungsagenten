@@ -11,7 +11,7 @@ const TARIFE = [
         pilotPreis: '0 € · ohne Anmeldung',
         regelPreis: null,
         kurz: 'Live-Suche auf der Website, Quellenstatus, Länderabdeckung und Entscheidungskarten direkt im Browser.',
-        ctaText: 'Live-Suche öffnen',
+        ctaText: 'Live-Ausschreibungssuche öffnen',
         ctaHref: '/#suche',
         extern: false,
         intern: false,
@@ -130,7 +130,7 @@ export default function Preise() {
                             stets erst nach schriftlicher Leistungsbeschreibung): Wir prüfen eine konkrete
                             Ausschreibung, strukturieren Anforderungen und Nachweise und erstellen einen
                             Angebotsfahrplan. Angebotstext, Preiskalkulation und Abgabe bleiben bei Ihnen.{' '}
-                            <a href="/?thema=Verfahrensbegleitung#kontakt">Unverbindlich anfragen →</a>
+                            <a href="/?thema=Verfahrensbegleitung#kontakt">Verfahrensbegleitung anfragen →</a>
                         </p>
                     </div>
                 </div>

@@ -30,7 +30,7 @@ export const ausschreibungenIt = {
         {
             titel: 'Besonderheiten bei IT-Vergaben: EVB-IT, Rahmenverträge und Eignungsnachweise',
             absaetze: [
-                'Öffentliche IT-Aufträge folgen fast immer den Ergänzenden Vertragsbedingungen für die Beschaffung von IT-Leistungen (EVB-IT). Entscheidend für die Go/No-Go-Prüfung sind frühzeitig drei Punkte: die Vertragsart (Werkvertrag vs. Dienstleistung), geforderte Zertifikate wie ISO 27001 oder BSI C5 sowie harte Referenz- und Umsatzschwellen.',
+                'Öffentliche IT-Aufträge folgen fast immer den Ergänzenden Vertragsbedingungen für die Beschaffung von IT-Leistungen ([EVB-IT-Verträge](/evb-it-vertrag)). Entscheidend für die Go/No-Go-Prüfung sind frühzeitig drei Punkte: die Vertragsart (Werkvertrag vs. Dienstleistung), geforderte Zertifikate wie ISO 27001 oder BSI C5 sowie harte Referenz- und Umsatzschwellen.',
                 'Unsere eigene Korpus-Auswertung von 7.179 EU-Bekanntmachungen zeigt: 56 Prozent fordern vergleichbare Referenzen, 49 Prozent Mindestumsätze und 33 Prozent konkrete Zertifikate ([alle Zahlen & Methodik](/zahlen)). Im Pilot liest Ausschreibungsagenten.de solche Eignungsanforderungen samt Belegstelle heraus.',
             ],
         },

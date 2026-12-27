@@ -63,7 +63,7 @@ export const bauauftraegeFinden = {
             titel: 'Für Subunternehmer und Nachunternehmer',
             absaetze: [
                 'Subunternehmer haben drei Wege zu öffentlichen Bauaufträgen: das passende Fachlos selbst anbieten, sich mit anderen Betrieben zu einer Bietergemeinschaft zusammenschließen oder als Nachunternehmer eines Bieters arbeiten. Für die ersten beiden Wege genügt eine Gewerk-Suche mit Region und Mindestvorlauf.',
-                'Viele Auftraggeber verlangen, dass Nachunternehmer im Angebot benannt werden. Steht das als Eignungsanforderung in der Bekanntmachung, führt die Entscheidungshilfe es als Nachweis „Nachunternehmer“ mit dem zitierten Text auf.',
+                'Viele Auftraggeber verlangen, dass Nachunternehmer im Angebot benannt werden. Steht das als Eignungsanforderung in der Bekanntmachung, führt die Entscheidungshilfe es als Nachweis „Nachunternehmer“ mit dem zitierten Text auf. Wer regelmäßig auf Bauaufträge bietet, spart bei den Standardnachweisen über die [Präqualifizierung (PQ-VOB & PQ-VOL)](/praequalifizierung-pq-vob-vol) zusätzlich Zeit.',
             ],
         },
         {

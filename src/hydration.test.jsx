@@ -60,6 +60,15 @@ describe('Hydration vorgerenderter Seiten', () => {
         expect(beanstandungen).toEqual([])
     })
 
+    it('hydriert Tier-2- und Tier-3-Seiten mit TierUplinkSection ohne Beanstandung', async () => {
+        for (const pfad of ['/dtad-alternative', '/praequalifizierung-pq-vob-vol']) {
+            const { beanstandungen, wurzel } = await hydriere(pfad)
+            expect(beanstandungen, pfad).toEqual([])
+            expect(wurzel.querySelector('main section.tier-uplink'), pfad).not.toBeNull()
+            expect(wurzel.querySelector('main nav'), pfad).toBeNull()
+        }
+    })
+
     it('behaelt den vorgerenderten Inhalt nach dem Hydrieren', async () => {
         const { wurzel } = await hydriere('/agb')
         expect(wurzel.textContent).toContain('Allgemeine Geschäftsbedingungen')

@@ -245,7 +245,7 @@ export function Vergleich() {
                     <Link to="/vergabepilot-alternative">Vergabepilot Alternative</Link> ·{' '}
                     <Link to="/vergabefix-alternative">Vergabefix Alternative</Link> ·{' '}
                     <Link to="/tenderflow-alternative">Tenderflow Alternative</Link>
-                    <br />Haben wir ein Tool vergessen? <a href="#kontakt">Schreiben Sie uns</a> – wir ergänzen es gerne.
+                    <br />Haben wir ein Tool vergessen? <a href="#kontakt">Fehlendes Ausschreibungstool melden</a> - wir ergänzen es gerne.
                 </p>
             </div>
         </section>
@@ -282,7 +282,7 @@ export function Preise() {
                         <strong>Verfahren</strong>
                         <span><s>1.499 EUR einmalig</s> Kostenfrei für Pilotpartner</span>
                         <p>Konkrete Ausschreibung prüfen, Anforderungen strukturieren, Angebotsfahrplan bauen.</p>
-                        <a href="#kontakt" className="btn btn--outline">Beratung anfragen</a>
+                        <a href="#kontakt" className="btn btn--outline">Verfahrensbegleitung anfragen</a>
                     </article>
                 </div>
 
@@ -383,15 +383,23 @@ const LESEPFADE = [
         ['/ausschreibungen-schleswig-holstein', 'Schleswig-Holstein'],
         ['/ausschreibungen-saarland', 'Saarland'],
     ], kurz: true },
-    { titel: 'Kostenlose Werkzeuge', links: [
+    { titel: 'Werkzeuge & Förderung', links: [
+        ['/foerder-und-auftrags-planer', 'Auftrags- & Förder-Planer 2027'],
+        ['/ki-foerderung-unternehmen', 'KI-Förderung für Unternehmen 2026/2027'],
+        ['/foerderung-ki-hardware-investitionsbooster', 'KI-Hardware & Investitionsbooster'],
+        ['/foerdermittel-kalender-2027', 'Fördermittel-Kalender 2027'],
+        ['/bafa-foerderung-2027', 'BAFA Beratungsförderung 2027'],
         ['/gaeb-viewer', 'GAEB-Viewer (X83/X84)'],
         ['/cpv-code-suche', 'CPV-Code-Suche'],
         ['/eu-schwellenwerte', 'EU-Schwellenwerte-Rechner 2026/2027'],
     ] },
-    { titel: 'Zahlen, Recht und Praxis', links: [
+    { titel: 'Zahlen, Recht & Team', links: [
         ['/zahlen', 'Vergabemarkt Deutschland in Zahlen'],
         ['/praequalifizierung-pq-vob-vol', 'Präqualifizierung (PQ-VOB und PQ-VOL)'],
         ['/evb-it-vertrag', 'EVB-IT-Verträge'],
+        ['/ueber-uns', 'Über uns (Yawusa UG, Berlin)'],
+        ['/partner', 'Partnerprogramm (20 % wiederkehrend)'],
+        ['/brandkit', 'Brandkit & Presse-Material'],
     ] },
 ]
 
@@ -472,19 +480,22 @@ export function Wissen() {
                             Ausschlussgründe sind formal, nicht inhaltlich: nicht belegte Eignungskriterien, ein
                             unvollständig bepreistes Leistungsverzeichnis, versäumte Fristen, ungenutzte Nebenangebote
                             und Unklarheiten, die niemand per Bieterfrage geklärt hat. Ausführlich stehen die fünf
-                            Punkte auf <Link to="/ki-angebot-ausschreibung">KI und Angebot</Link>.
+                            Punkte auf <Link to="/ki-angebot-ausschreibung">KI und Angebot</Link>; wiederkehrende
+                            Eignungsnachweise bündelt die{' '}
+                            <Link to="/praequalifizierung-pq-vob-vol">Präqualifizierung (PQ-VOB, PQ-VOL &amp; ULV)</Link>,
+                            und bei IT-Vergaben hilft die Checkliste zum <Link to="/evb-it-vertrag">EVB-IT-Vertrag</Link>.
                         </p>
                     </details>
                 </div>
 
-                <nav className="lesepfade" aria-label="Weiterführende Seiten">
+                <section className="lesepfade" aria-label="Weiterführende Seiten">
                     {LESEPFADE.map((pfad) => (
                         <div className={pfad.kurz ? 'lesepfade__kurz' : ''} key={pfad.titel}>
                             <h3>{pfad.titel}</h3>
                             <ul>{pfad.links.map(([to, text]) => <li key={to}><Link to={to}>{text}</Link></li>)}</ul>
                         </div>
                     ))}
-                </nav>
+                </section>
             </div>
         </section>
     )

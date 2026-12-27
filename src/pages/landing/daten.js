@@ -22,7 +22,7 @@ export const FEATURES = [
     { icon: 'mail', title: 'E-Mail-Digest', text: 'Wir testen ihn im begleiteten Pilot mit Ihnen und schalten ihn danach je Profil täglich oder wöchentlich frei.' },
     { icon: 'crane', title: 'GAEB X83 und X84', text: 'Bereiche, Positionen, Mengen und Einheiten strukturiert lesen. Preise kalkulieren wir nicht.', link: { to: '/gaeb-viewer', text: 'GAEB-Viewer öffnen' } },
     { icon: 'export', title: 'Export und Webhook', text: 'Treffer als JSON, CSV oder XLSX. Ein signierter Webhook ist konfigurierbar, fertige ERP-Connectoren gibt es noch nicht.' },
-    { icon: 'chatgpt', title: 'API, MCP und ChatGPT', text: 'Ausschreibungen per REST-API und MCP-Server abfragen oder über unser Plugin direkt in ChatGPT suchen.', link: { to: '/entwickler', text: 'Dokumentation' } },
+    { icon: 'chatgpt', title: 'API, MCP und ChatGPT', text: 'Ausschreibungen per REST-API und MCP-Server abfragen oder über unser Plugin direkt in ChatGPT suchen.', link: { to: '/entwickler', text: 'API- & MCP-Dokumentation' } },
 ]
 
 // Bau laeuft ueber CPV-Gruppen, nicht ueber ein kuratiertes Vertical - der
@@ -31,7 +31,7 @@ export const BAU_GEWERKE = GEWERKE.filter((g) => g.cpv)
 
 export const BRANCHEN = [
     { icon: 'pin', name: 'Bau und Handwerk', desc: 'Wählen Sie ein Gewerk, die Suche oben übernimmt es sofort. Gefiltert wird über den Haupt-CPV jeder Bekanntmachung (Abteilung 45).', gewerke: BAU_GEWERKE, links: [{ to: '/bauauftraege-finden', text: 'Bauaufträge finden' }, { to: '/ausschreibungen-elektro-shk', text: 'Elektro und SHK' }] },
-    { icon: 'crane', name: 'Fenster und Fassade', desc: 'Eigene Regeln für Fenster, Türen, Fassaden, Verglasung, Metallbau, Sonnenschutz und Brandschutz.', links: [{ to: '/bauauftraege-finden', text: 'Mehr dazu' }] },
+    { icon: 'crane', name: 'Fenster und Fassade', desc: 'Eigene Regeln für Fenster, Türen, Fassaden, Verglasung, Metallbau, Sonnenschutz und Brandschutz.', links: [{ to: '/bauauftraege-finden', text: 'Fenster- & Fassaden-Aufträge' }] },
     { icon: 'target', name: 'Architektur und Ingenieurbüros', desc: 'Objekt-, Tragwerks- und TGA-Planung, Bauleitung, Vermessung und Bauleitplanung (CPV 71).', links: [{ to: '/ausschreibungen-architektur', text: 'Planungsaufträge finden' }] },
     { icon: 'megaphone', name: 'Marketing und Digital', desc: 'Werbung, PR, Webdesign, Grafik und digitale Dienstleistungen für Agenturen.', links: [{ to: '/ausschreibungen-marketing', text: 'Ausschreibungen für Agenturen' }] },
     { icon: 'compass', name: 'IT und weitere Branchen', desc: 'Per Suchbegriff und CPV-Gruppe. Eigene Regeln richten wir im Pilot ein. Alle Gewerke decken wir noch nicht ab.', links: [{ to: '/ausschreibungen-it', text: 'IT-Ausschreibungen' }] },

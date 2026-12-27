@@ -73,14 +73,42 @@ for (const route of prerenderRoutes) {
         fehler.push(`${route.path}: rohes Markdown im sichtbaren HTML gefunden`)
     }
 
-    // Interne Verlinkung aus dem Hauptinhalt (<main>) zaehlen, damit keine
-    // indexierbare Seite als verwaiste Orphan Page ausgeliefert wird.
-    const haupt = inhalt.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? ''
+    // Interne Verlinkung strikt aus dem Hauptinhalt (<main> ohne <header>,
+    // <nav> und <footer>) zaehlen, damit keine indexierbare Seite als
+    // verwaiste Orphan Page oder mit Self-Links ausgeliefert wird.
+    const hauptRoh = inhalt.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? ''
+    const haupt = hauptRoh
+        .replace(/<header\b[^>]*>[\s\S]*?<\/header>/gi, ' ')
+        .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, ' ')
+        .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi, ' ')
+    const alleRoutenPfade = new Set(routes.map((r) => r.path))
     const gesehenAufSeite = new Set()
-    for (const [, ziel] of haupt.matchAll(/href="(\/[^"#?]*)"/g)) {
-        if (ziel !== route.path && eingehendeLinks.has(ziel) && !gesehenAufSeite.has(ziel)) {
-            gesehenAufSeite.add(ziel)
-            eingehendeLinks.set(ziel, eingehendeLinks.get(ziel) + 1)
+    for (const [, rohZiel] of haupt.matchAll(/href="(\/[^"#?]*)"/g)) {
+        if (
+            /\.(png|jpg|jpeg|webp|svg|ico|pdf|md|json|xml|txt|zip|ics|csv|mp4|webm)$/i.test(rohZiel) ||
+            rohZiel.startsWith('/api/') ||
+            rohZiel.startsWith('/mcp') ||
+            rohZiel.startsWith('/.well-known') ||
+            rohZiel.startsWith('/feeds/') ||
+            rohZiel.startsWith('/skills/')
+        ) {
+            continue
+        }
+        if (rohZiel !== '/' && rohZiel.endsWith('/')) {
+            fehler.push(`${route.path}: interner Link mit Trailing-Slash (${rohZiel})`)
+            continue
+        }
+        if (rohZiel === route.path) {
+            fehler.push(`${route.path}: Self-Link im <main> (${rohZiel})`)
+            continue
+        }
+        if (!alleRoutenPfade.has(rohZiel)) {
+            fehler.push(`${route.path}: defekter interner Link im <main> (${rohZiel})`)
+            continue
+        }
+        if (eingehendeLinks.has(rohZiel) && !gesehenAufSeite.has(rohZiel)) {
+            gesehenAufSeite.add(rohZiel)
+            eingehendeLinks.set(rohZiel, eingehendeLinks.get(rohZiel) + 1)
         }
     }
 }

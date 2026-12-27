@@ -38,7 +38,7 @@ export const ausschreibungenBerlin = {
             titel: 'Besonderheit BerlAVG: Formale Nachweise früh prüfen',
             absaetze: [
                 'Bei Berliner Landesvergaben verlangt das **Berliner Ausschreibungs- und Vergabegesetz (BerlAVG)** regelmäßig zusätzliche Eigenerklärungen – etwa zum vergabespezifischen Mindeststundenentgelt, zur Frauenförderung (ab bestimmten Betriebsgrößen) oder zu ökologischen Kriterien. Fehlen diese Formblätter, droht der formale Ausschluss.',
-                'Worauf Sie bei Eignungs- und Formalnachweisen achten sollten, fassen [KI und Ausschreibungen](/ki-angebot-ausschreibung) und unsere [Eignungskriterien-Auswertung](/zahlen) zusammen.',
+                'Worauf Sie bei Eignungs- und Formalnachweisen achten sollten, fassen [KI und Ausschreibungen](/ki-angebot-ausschreibung), unsere [Eignungskriterien-Auswertung](/zahlen) sowie der Leitfaden zu [Präqualifizierung & ULV Berlin](/praequalifizierung-pq-vob-vol) zusammen.',
             ],
         },
     ],
