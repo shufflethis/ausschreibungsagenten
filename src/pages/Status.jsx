@@ -162,6 +162,13 @@ export default function Status() {
                     <p style={{ marginTop: '1.25rem', color: 'var(--text-tertiary)', fontSize: 'var(--font-size-sm)' }}>
                         Geplante Erweiterungen (noch nicht produktiv): Deutsche eVergabe und evergabe.de.
                     </p>
+                    <p style={{ marginTop: '1rem', color: 'var(--text-secondary)' }}>
+                        Wie sich belegte Quellen von beworbenen Portalzahlen unterscheiden, zeigen unsere
+                        Anbietervergleiche: <Link to="/tenderflow-alternative">Tenderflow Alternative</Link>,{' '}
+                        <Link to="/vergabefix-alternative">Vergabefix Alternative</Link>,{' '}
+                        <Link to="/vergabepilot-alternative">Vergabepilot Alternative</Link> und{' '}
+                        <Link to="/dtad-alternative">DTAD Alternative</Link>.
+                    </p>
                 </div>
             </section>
 
