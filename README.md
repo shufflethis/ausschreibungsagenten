@@ -1,199 +1,206 @@
-# Ausschreibungsagenten.de — Public Tender Search, Agent-Native (WebMCP + MCP)
+<div align="center">
 
-[![WebMCP](https://img.shields.io/badge/WebMCP-11_in--page_tools-6f2fa9)](WEBMCP.md)
-[![MCP Server](https://img.shields.io/badge/MCP-Streamable_HTTP-blue)](https://github.com/shufflethis/ausschreibungsagenten-mcp)
-[![OpenAPI](https://img.shields.io/badge/REST-OpenAPI-green)](https://www.ausschreibungsagenten.de/openapi.json)
-[![Sources](https://img.shields.io/badge/Sources-18_connected-0aa)](https://www.ausschreibungsagenten.de/api/source-status)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<a href="https://www.ausschreibungsagenten.de">
+  <img src="docs/github/hero-banner.jpg" alt="ausschreibungsagenten.de - Agent-Native Public Tender Search across 18 live sources with 11 WebMCP tools, MCP, OpenAPI, and a shared Human + Agent Go/No-Go board" width="100%" />
+</a>
 
-The website and public preview of
-**[ausschreibungsagenten.de](https://www.ausschreibungsagenten.de)** — search
-across public procurement notices from 18 connected sources in Germany, the EU,
-the United Kingdom and US federal agencies (SAM.gov). The international sister brand is
-**[tender-agents.com](https://www.tender-agents.com)**.
+<br />
+<br />
 
-The landing page is **built to be used by agents**: it exposes its own
-functions as WebMCP tools, so an agent in the browser can operate it instead of
-guessing its way through the UI — including a shared go/no-go board where the
-person and the agent work on the same shortlist.
+[![WebMCP](https://img.shields.io/badge/WebMCP-11_In--Page_Tools-38bdf8?style=for-the-badge&labelColor=0a1228)](WEBMCP.md)
+[![MCP Server](https://img.shields.io/badge/MCP-Streamable_HTTP-818cf8?style=for-the-badge&labelColor=0a1228)](https://github.com/shufflethis/ausschreibungsagenten-mcp)
+[![OpenAPI](https://img.shields.io/badge/REST-OpenAPI_3.1-3b82f6?style=for-the-badge&labelColor=0a1228)](https://www.ausschreibungsagenten.de/openapi.json)
+[![Sources](https://img.shields.io/badge/Live_Sources-18_Connected-34d399?style=for-the-badge&labelColor=0a1228)](https://www.ausschreibungsagenten.de/api/source-status)
+[![CLI](https://img.shields.io/badge/CLI-npx_ausschreibungsagenten-60a5fa?style=for-the-badge&labelColor=0a1228)](#cli-zero-dependencies)
+[![License: MIT](https://img.shields.io/badge/License-MIT-94a3b8?style=for-the-badge&labelColor=0a1228)](LICENSE)
 
-- **Live:** [www.ausschreibungsagenten.de](https://www.ausschreibungsagenten.de)
-- **WebMCP tools:** [WEBMCP.md](WEBMCP.md) — 11 tools via `document.modelContext`
-- **MCP server (backend, no browser):** [ausschreibungsagenten-mcp](https://github.com/shufflethis/ausschreibungsagenten-mcp)
-- **Developer docs and free API key:** [/entwickler](https://www.ausschreibungsagenten.de/entwickler)
-- **Agent discovery:** [llms.txt](https://www.ausschreibungsagenten.de/llms.txt) · [agents.md](https://www.ausschreibungsagenten.de/agents.md) · [OpenAPI](https://www.ausschreibungsagenten.de/openapi.json) · [API catalog (RFC 9727)](https://www.ausschreibungsagenten.de/.well-known/api-catalog)
+<br />
 
-> The linked original notice always prevails. No tool submits a bid, sends a
-> form, or returns a recommendation.
+**Public tender search built natively for humans and AI agents.**<br />
+18 connected procurement sources across Germany, the EU, the UK, and US federal agencies (SAM.gov).
 
-## Search workspace
+[Live Website](https://www.ausschreibungsagenten.de) ·
+[WebMCP Guide](WEBMCP.md) ·
+[Developer Docs & Free API Key](https://www.ausschreibungsagenten.de/entwickler) ·
+[llms.txt](https://www.ausschreibungsagenten.de/llms.txt) ·
+[EU Sister Site](https://www.tender-agents.com) ·
+[Deutsch (Entwicklung & Betrieb)](#deutsch-entwicklung-und-betrieb)
 
-The entry form searches by service, trade and performance region, without an
-implicit minimum score. Results can be loaded page by page. Decision cards use
-notice excerpts and explicit user criteria; missing information remains unknown.
-Evidence status, decisions and notes stay with the browser shortlist.
+</div>
 
-Up to eight searches can be saved on this device. On opening the page or clicking
-refresh, each compares the first 25 results and up to 25 previously observed IDs.
-Changes use actual deadline values and document content fingerprints, not polling
-timestamps. This browser feature does not send background email notifications.
-The authenticated pilot's email digest remains a separate workflow.
+---
 
-Requires the backend's typed deadlines, corrected unique pagination, public
-`ids` lookup (including closed notices), requirements and document revisions.
-The backend changes and historical-data repair are maintained in
-`shufflethis/ausschreibungsagent`, branch `feat/reliable-tender-workspace`.
-Run `npm test` and `npm run build`; after release, verify the search, pagination,
-decision dialog, saved-search refresh and footer link on the production domain.
+> [!IMPORTANT]
+> **Scope & Safety:** The linked original notice always prevails. No tool submits a bid, sends a form, or returns an automated bid recommendation. This repository contains the React/Vite website, Vercel Functions, public tender proxy, WebMCP layer, and zero-dependency CLI. The private scraper, database, and authenticated customer app live in a separate private repository.
 
-## WebMCP tools
+## Three Agent-Native Surfaces
 
-The landing page registers eleven tools through `document.modelContext`:
-search, result details, source freshness, form prefill, and a shared go/no-go
-board that the person and the agent edit together. Each call either changes what
-is on the screen or reads that same visible state back. No tool submits a form;
-none returns a recommendation.
+| Surface | Built For | Entry Point |
+| :--- | :--- | :--- |
+| **Browser + WebMCP** | Human and agent collaborating on one live Go/No-Go shortlist | `document.modelContext` (11 tools, see [WEBMCP.md](WEBMCP.md)) |
+| **MCP + REST + Markdown** | Headless AI agents, IDE integrations, and automated pipelines | `/mcp` ([MCP repo](https://github.com/shufflethis/ausschreibungsagenten-mcp)), [OpenAPI](https://www.ausschreibungsagenten.de/openapi.json), [llms.txt](https://www.ausschreibungsagenten.de/llms.txt), [RFC 9727 Catalog](https://www.ausschreibungsagenten.de/.well-known/api-catalog) |
+| **Zero-Dependency CLI** | Instant terminal queries and shell scripts | `npx ausschreibungsagenten suche Fassade --limit 3` |
 
-This is a different surface from the MCP server at `/mcp`: there an agent calls
-the backend without a browser; here state-changing calls visibly update the open
-page, and read-only calls return what the person can see there.
+---
 
-Full description, tool list and testing instructions: **[WEBMCP.md](WEBMCP.md)**.
+## Shared Human + Agent Go/No-Go Board (WebMCP)
 
-## Repository map
+<p align="center">
+  <img src="docs/github/webmcp-board.jpg" alt="Shared Human + Agent Workspace via WebMCP: AI agent invokes search_tenders, shortlist_tender, and list_shortlist over document.modelContext while human overrides on the Go/No-Go board sync back live" width="100%" />
+</p>
 
-This repository does **not** contain the tender scraper or the AgentLeads
-database. It contains the React/Vite website, the Vercel Functions for contact
-and pilot requests, and the public tender proxy.
+Finding public tenders is easy. Making the Go/No-Go call is hard: the agent can read a dozen notices and check EU thresholds, CPV divisions, deadlines, and award criteria in seconds, while only the human knows crew availability, buyer reliability, and bid appetite.
 
-| Path | What it is |
-| --- | --- |
-| `src/lib/webmcp.js` | WebMCP registration adapter — feature detection, `registerTool`, `AbortSignal` cleanup |
-| `src/lib/vergabe.js` | Procurement logic — EU thresholds, CPV divisions, deadlines, weighted fit reasons. No DOM, no network |
-| `src/lib/merkliste.js` | Go/no-go board persistence |
-| `src/lib/sprache.js`, `src/lib/tafelTexte.js` | The board follows the browser language, German or English |
-| `src/pages/LandingPage.jsx` | Search workspace, page state and the visible board |
-| `src/pages/landing/webmcpWerkzeuge.js` | The eleven WebMCP tool definitions and their registration |
-| `src/pages/landing/Abschnitte.jsx`, `daten.js` | Page sections below the workspace and their content |
-| `api/` | Vercel Functions: tender proxy, contact, pilot lead, agent view |
-| `docs/` | Working documents and submission dossiers (German) |
+With **WebMCP**, state-changing tool calls visibly update the page and read-only tools return that exact visible state. When a human clicks **No-Go** on a card and adds a reason, the agent sees that decision on its next `list_shortlist` call. The board follows the browser language (German or English).
 
-## Running it
+<details>
+<summary><strong>All 11 registered WebMCP tools (click to expand)</strong></summary>
+
+| Tool | Effect on Page / Return Value |
+| :--- | :--- |
+| `search_tenders` | Sets query, country, performance region, trade (`vertical`), minimum score, and limit; reloads the visible result list |
+| `list_visible_tenders` | Returns the tenders currently displayed on screen |
+| `open_tender` | Opens the detail view for a specific notice |
+| `source_status` | Reports all 18 connected sources and their last successful poll |
+| `prefill_pilot_profile` | Prefills the pilot request form; **never submits it** |
+| `shortlist_tender` | Adds a tender to the shared Go/No-Go board with computed fit reasons |
+| `explain_fit` | Returns weighted pro/con reasons without modifying the board |
+| `set_decision` | Records a user-made Go/No-Go decision with their reasoning |
+| `remove_from_shortlist` | Removes a tender from the board |
+| `list_shortlist` | Reads the current board state, including manual human overrides |
+| `check_eu_threshold` | Checks a contract value against the 2026/2027 EU procurement thresholds |
+
+Full specification, design rationale, and Chrome 149+ / ChatGPT desktop testing guide: **[WEBMCP.md](WEBMCP.md)**.
+
+</details>
+
+---
+
+## Architecture & 18 Live Sources
+
+<p align="center">
+  <img src="docs/github/architecture-flow.jpg" alt="Agent-Native Architecture: 18 Live Sources (EU TED API v3, DE Bund and 12 Portals, UK Find a Tender, US SAM.gov) flowing through ausschreibungsagenten.de Public Proxy and Edge Layer on Vercel into Browser WebMCP, API/MCP, and Terminal CLI" width="100%" />
+</p>
+
+### Connected Procurement Sources
+
+Live status is always readable at [`/api/source-status`](https://www.ausschreibungsagenten.de/api/source-status) and [`/status`](https://www.ausschreibungsagenten.de/status):
+
+- **Official APIs (6):** EU TED (`api.ted.europa.eu`), DE `service.bund.de`, DE Datenservice Öffentlicher Einkauf (`oeffentlichevergabe.de`), UK Find a Tender, UK Contracts Finder, US `SAM.gov`
+- **Portal Connectors (12):** DTVP, RIB, and ten German state and regional portals (Bayern, NRW, Baden-Württemberg, Vergabeportal BW, Bremen, Sachsen, Mecklenburg-Vorpommern, Hessen, Rheinland-Pfalz, Metropolregion Rhein-Neckar)
+
+### Repository Map
+
+| Path | Responsibility |
+| :--- | :--- |
+| `src/lib/webmcp.js` | WebMCP registration adapter: feature detection, `registerTool`, `AbortSignal` cleanup |
+| `src/lib/vergabe.js` | Pure procurement logic: EU thresholds, CPV divisions, deadlines, weighted fit reasons (no DOM, no network) |
+| `src/lib/merkliste.js` | Shared Go/No-Go board persistence in `localStorage` |
+| `src/lib/sprache.js`, `src/lib/tafelTexte.js` | Browser-language switching (German / English) for the shared board |
+| `src/pages/LandingPage.jsx` | Search workspace, debounced query state, and visible Go/No-Go board |
+| `src/pages/landing/webmcpWerkzeuge.js` | The 11 WebMCP tool definitions and registration |
+| `src/pages/landing/Abschnitte.jsx`, `daten.js` | Landing page sections below the workspace |
+| `api/` | Vercel Functions: public tender proxy, contact, pilot lead, agent Markdown view, 404 negotiation |
+| `cli/` | Standalone zero-dependency npm package (`ausschreibungsagenten`) |
+| `docs/` | Working documents, submission dossiers, and GitHub visual assets (`docs/github/`) |
+
+---
+
+## Quick Start
+
+### Local Website & Tests
 
 ```bash
 npm install
 npm run dev      # http://localhost:5180
-npm test
-npm run build    # client + SSR + prerender + sitemap + prerender check
+npm test         # Vitest suite (including WebMCP & CLI tests)
+npm run build    # client + SSR + prerender + sitemap + prerender gate
 ```
 
-To see the WebMCP tools, open the dev server in Chrome 149+ with
-`chrome://flags/#enable-webmcp-testing` enabled, or in the ChatGPT desktop
-app's in-app browser.
+To inspect the live WebMCP tools, open the dev server or [www.ausschreibungsagenten.de](https://www.ausschreibungsagenten.de) in **Chrome 149+** with `chrome://flags/#enable-webmcp-testing` enabled, or in the ChatGPT desktop app's in-app browser.
 
-## A note on language
+### CLI (Zero Dependencies)
 
-Code comments and the operating documentation below are in German — that is
-the working language of this codebase, and the comments carry the reasoning
-behind decisions, not just descriptions. They are deliberately not translated:
-two copies of an explanation drift apart, and a stale explanation is worse than
-one in a language you can machine-translate.
+```bash
+npx ausschreibungsagenten laender
+npx ausschreibungsagenten suche Fassade --limit 3
+node cli/bin.js suche Fassade --limit 3   # local run
+```
 
-The parts written for an outside audience are in English:
-[WEBMCP.md](WEBMCP.md), the tool descriptions and responses, and this section.
+The MCP server is also listed on Smithery as `@agentifizierung/ausschreibungsagenten` (external endpoint pointing to `https://api.ausschreibungsagenten.de/mcp`).
 
 ---
 
-# Deutsch — Entwicklung und Betrieb
+## A Note on Language
 
-Website und öffentliche Vorschau von
-**[ausschreibungsagenten.de](https://www.ausschreibungsagenten.de)** — der
-Suche nach öffentlichen Ausschreibungen aus 18 Quellen in Deutschland, der EU,
-Großbritannien und von US-Bundesbehörden (SAM.gov). Die internationale Schwestermarke ist
-**[tender-agents.com](https://www.tender-agents.com)**.
+Code comments and the operating handbook below are written in German, the working language of this codebase, because comments carry the reasoning behind engineering decisions. Public-facing agent surfaces ([WEBMCP.md](WEBMCP.md), tool schemas, agent responses, and this top section) are maintained in English.
 
-Die Landingpage ist **agentenfähig gebaut**: sie stellt ihre eigenen Funktionen
-über WebMCP als Werkzeuge bereit, sodass ein Agent im Browser sie bedienen kann,
-statt die Oberfläche zu erraten — inklusive einer gemeinsamen Go/No-Go-Tafel,
-auf der Mensch und Agent dieselbe Vorauswahl bearbeiten. Vollständige
-Beschreibung und Testanleitung: [WEBMCP.md](WEBMCP.md).
+---
 
-## Architektur
+# Deutsch: Entwicklung und Betrieb
 
-Dieses Repository enthält **nicht** den Tender-Scraper und nicht die AgentLeads-Datenbank. Es enthält:
+Website und öffentliche Vorschau von **[ausschreibungsagenten.de](https://www.ausschreibungsagenten.de)** (Suche nach öffentlichen Ausschreibungen aus 18 Quellen in Deutschland, der EU, Großbritannien und von US-Bundesbehörden über SAM.gov). Die internationale Schwestermarke ist **[tender-agents.com](https://www.tender-agents.com)**.
 
-- die React/Vite-Website für [ausschreibungsagenten.de](https://www.ausschreibungsagenten.de/),
-- Vercel Functions für Kontakt- und Pilotprofil-Anfragen,
-- den öffentlichen Tender-Proxy `api/tenders-public.js`.
+## Such-Workspace & gespeicherte Suchen
 
-Der Tender-Proxy liest `AGENTLEADS_API_BASE` aus den Vercel Environment Variables und leitet Anfragen an das private AgentLeads-Backend weiter:
+Das Einstiegsformular sucht nach Leistung, Gewerk und Ausführungsort ohne impliziten Mindest-Score. Ergebnisse lassen sich seitenweise laden. Entscheidungskarten nutzen Bekanntmachungsauszüge und explizite Nutzerkriterien; fehlende Angaben bleiben als unbekannt markiert.
+
+Bis zu acht Suchen lassen sich lokal im Browser speichern. Beim Öffnen der Seite oder Aktualisieren vergleicht jede Suche die ersten 25 Treffer mit bis zu 25 zuvor beobachteten IDs anhand echter Fristwerte und Dokument-Fingerprints (nicht über Poll-Zeitstempel). Diese Browser-Funktion versendet keine Hintergrund-E-Mails; der authentifizierte E-Mail-Digest ist ein getrennter Workflow im Backend.
+
+## Architektur & Proxy
+
+Dieses Repository enthält **nicht** den Tender-Scraper und nicht die AgentLeads-Datenbank. Es enthält die React/Vite-Website, die Vercel Functions für Kontakt- und Pilotanfragen sowie den öffentlichen Tender-Proxy `api/tenders-public.js`.
 
 ```text
-Browser
+Browser / Agent
   -> ausschreibungsagenten.de (Vercel)
   -> /api/tenders-public
   -> ${AGENTLEADS_API_BASE}/api/public/tenders
-  -> AgentLeads-Datenbank
+  -> Privates AgentLeads-Backend (FastAPI + PostgreSQL)
 ```
 
-`AGENTLEADS_API_BASE` und alle Tokens/Secrets dürfen nicht in Git eingecheckt werden.
+`AGENTLEADS_API_BASE` und alle Tokens/Secrets dürfen niemals in Git eingecheckt werden.
 
-Der Kundenlogin startet unter `/login`, navigiert dann aber per direktem Browser-POST auf die eindeutige App-Origin aus `VITE_APP_BASE_URL` (empfohlen `https://app.ausschreibungsagenten.de`). Bestätigung, Session, Konto und Abrechnung bleiben vollständig auf dieser Origin. Dadurch sind weder ein Vercel-Auth-Proxy noch Cross-Origin-Cookies notwendig; das Backend sieht den tatsächlichen Client am vertrauenswürdigen Reverse Proxy. `/konto` und `/abrechnung` leiten in den geschützten Appbereich weiter.
+Der Kundenlogin startet unter `/login` und navigiert per direktem Browser-POST auf die eindeutige App-Origin aus `VITE_APP_BASE_URL` (empfohlen `https://app.ausschreibungsagenten.de`). Bestätigung, Session, Konto und Abrechnung bleiben vollständig auf dieser Origin; `/konto` und `/abrechnung` leiten in den geschützten Appbereich weiter.
 
-## Privates AgentLeads-Backend
+<details>
+<summary><strong>Betriebs-Details: Privates Backend, Deployment, CLI, 404-Rewrite & Schutzregeln</strong></summary>
 
-Produktionsbetrieb (Zugangsdaten, Host-Adresse und Pfade stehen ausschließlich im internen Backend-Runbook, nicht in diesem öffentlichen Repository):
+### Privates AgentLeads-Backend
+
+Zugangsdaten, Host-Adresse und interne Pfade stehen ausschließlich im internen Backend-Runbook, nicht in diesem öffentlichen Repository:
 
 | Bestandteil | Wert |
-| --- | --- |
+| :--- | :--- |
 | Host | `<BACKEND_HOST>` (siehe internes Runbook) |
 | Docker-Container | `agentleads` |
-| Portbindung | `127.0.0.1:8767 -> 8000/tcp` |
+| Portbindung | `127.0.0.1:8767 -> 8000/tcp` (nur hinter Reverse Proxy) |
 | Anwendung | FastAPI, PostgreSQL, SQLAlchemy, Jinja2/HTMX |
 
-Die Bindung an `127.0.0.1` ist beabsichtigt: Port 8767 soll nicht direkt aus dem Internet erreichbar sein. Der öffentliche Zugriff erfolgt über den vorgeschalteten Reverse Proxy beziehungsweise die in `AGENTLEADS_API_BASE` konfigurierte HTTPS-Adresse.
+Das Backend aggregiert öffentliche Bekanntmachungen aus 18 Live-Quellen für kuratierte Verticals (Fenster/Fassade/Glas/Metallbau, Architektur/Planung sowie Marketing/Digital) und Bauleistungen über CPV-Abteilung 45. Der Quellen-Relevance-Score klassifiziert den Index; der getrennte Firmen-Fit bewertet CPV, Begriffe, Ausschlüsse, Leistungsort, Auftragswert und Frist erklärbar je Komponente.
 
-Das Backend aggregiert öffentliche Vergabe-Bekanntmachungen aus 18 Live-Quellen für drei kuratierte Verticals (Fenster/Fassade/Glas/Metallbau, Architektur/Planung sowie Marketing/Digital) und ergänzt Bauleistungen über CPV-Gruppen (Abteilung 45). Der Quellen-Relevance-Score klassifiziert den Index; ein davon getrennter Firmen-Fit berücksichtigt CPV, Begriffe, Ausschlüsse, Leistungsort, Auftragswert und Frist und erklärt seine Einzelkomponenten.
-
-Quellenstatus (Live-Abrufstand unter `/api/source-status` und `/status`):
-
-- Offizielle Schnittstellen (6): TED (`api.ted.europa.eu`), `service.bund.de`, Datenservice Öffentlicher Einkauf (`oeffentlichevergabe.de`), GB Find a Tender, GB Contracts Finder und US `SAM.gov`
-- Portal-Auslese (12): DTVP, RIB sowie die Landes- und Regionalportale Bayern, Nordrhein-Westfalen, Baden-Württemberg, Vergabeportal BW, Bremen, Sachsen, Mecklenburg-Vorpommern, Hessen, Rheinland-Pfalz und Metropolregion Rhein-Neckar
-
-Das private Backend enthält außerdem Stripe-Code, Volltextsuche, einen A2A-JSON-RPC-Agent-Endpunkt und Agent-Discovery-Metadaten. Öffentliche Profilerstellung, Signup, Checkout, MCP und schreibende A2A-Profilaktionen sind im Produktionsbetrieb deaktiviert. Pilotzugänge werden intern vorbereitet und ausschließlich per Magic Link freigegeben.
-
-Pilotumfang: geschütztes Profil-Dashboard, kontrollierter E-Mail-Digest-Test, nur lesende GAEB-DA-XML-Analyse für X83/X84 sowie Tender-Export als JSON, CSV, XLSX und optional signierter Webhook. Der automatische Digest wird erst nach erfolgreichem Pilottest freigeschaltet. Konkrete ERP-Connectoren, WhatsApp und Push sind nicht produktiv.
-
-## Betrieb prüfen
+### Betrieb prüfen
 
 Nach Anmeldung auf dem Backend-Host:
 
 ```bash
-cd ~/agentleads
 docker ps --filter name=agentleads
 docker inspect --format '{{json .State.Health}}' agentleads | jq .
 docker logs --tail 200 agentleads
-git log --oneline -10
 ```
 
-Für einen vollständigen Datenfluss zusätzlich prüfen:
+Zusätzlich prüfen: letzten erfolgreichen TED-/Bund-Poll in den Container-Logs, jüngstes Veröffentlichungsdatum in der DB, `AGENTLEADS_API_BASE` in Vercel sowie `/api/tenders-public`.
 
-1. letzten erfolgreichen TED- und Bund-Poll in den Container-Logs,
-2. Anzahl und jüngstes Veröffentlichungsdatum in der AgentLeads-Datenbank,
-3. `AGENTLEADS_API_BASE` im Vercel-Projekt,
-4. öffentliche Vorschau über `/api/tenders-public`.
+### Deployment (Vercel)
 
-## Deployment
-
-Die Website wird über das Vercel-Projekt `trackys-projects-6c71603f/ausschreibungsagenten` bereitgestellt. Änderungen am Scraper oder Poll-Zeitplan werden ausschließlich im privaten AgentLeads-Backend vorgenommen; Änderungen an der Darstellung oder am Proxy gehören in dieses Repository.
+Änderungen am Scraper oder Poll-Zeitplan gehören ausschließlich ins private Backend-Repo; Änderungen an Darstellung, WebMCP oder Proxy gehören hierher.
 
 Erforderliche Vercel-Konfiguration:
 
-- `VITE_APP_BASE_URL=https://app.ausschreibungsagenten.de` ist öffentlich und enthält kein Secret.
-- `AGENTLEADS_API_BASE` bleibt eine serverseitige Variable für die vorhandenen Vercel Functions.
-- DNS/TLS und Reverse Proxy der App-Origin werden im Backend-Runbook konfiguriert.
+- `VITE_APP_BASE_URL=https://app.ausschreibungsagenten.de` (öffentlich, kein Secret)
+- `AGENTLEADS_API_BASE` (serverseitige Variable für die Vercel Functions)
 
-Lokale Abnahme:
+Lokale Abnahme vor jedem Release:
 
 ```bash
 npm test
@@ -201,85 +208,43 @@ npm run build
 npm audit --audit-level=high
 ```
 
-## CLI-Paket unter `cli/`
+### CLI-Paket unter `cli/`
 
-`cli/` ist ein eigenes npm-Paket (`ausschreibungsagenten`, MIT, publiziert vom
-npm-Account `agentification`). Es liest ausschließlich die öffentlichen,
-anonymen Endpunkte und hat keine Abhängigkeiten.
+`cli/` ist ein eigenes npm-Paket (`ausschreibungsagenten`, MIT, npm-Account `agentification`). Es liest ausschließlich öffentliche, anonyme Endpunkte ohne externe Abhängigkeiten.
 
 ```bash
-node cli/bin.js suche Fassade --limit 3   # lokal
-npx ausschreibungsagenten laender          # aus dem Registry
-cd cli && npm version patch && npm publish # neue Fassung
+cd cli && npm version patch && npm publish
 ```
 
-Die Tests liegen unter `cli/cli.test.js` und laufen im normalen `npm test` mit.
-Der Einstiegspunkt ist `cli/bin.js` — `cli/index.js` ist ein reines Modul und
-darf nie selbst entscheiden, ob es "als Programm" läuft: npm legt für `bin`
-einen Symlink an, und jede Namensprüfung scheitert dort still.
+Tests laufen in `cli/cli.test.js` über `npm test` mit. Einstiegspunkt ist `cli/bin.js`; `cli/index.js` ist ein reines Modul und darf nie selbst über Dateinamen prüfen, ob es als Programm gestartet wurde (npm-Symlink-Falle).
 
-Der MCP-Server ist zusätzlich bei Smithery gelistet:
-`@agentifizierung/ausschreibungsagenten` (externer Release, zeigt auf
-`https://api.ausschreibungsagenten.de/mcp` — Smithery hostet nichts).
+### 404-Seite und Auffang-Rewrite
 
-## 404-Seite und Auffang-Rewrite
+Der letzte Eintrag unter `rewrites` in `vercel.json` leitet unbekannte Pfade (außer `/api/...`, die über `api/[...path].js` mit `application/problem+json` antworten) an `api/not-found.js`. Dort wird immer HTTP 404 mit Content-Negotiation geliefert: Markdown mit Linkliste für Agenten (`Accept: text/markdown`, `?mode=agent` oder bekannter Bot-User-Agent), sonst HTML.
 
-Der letzte Eintrag unter `rewrites` in der `vercel.json` fängt jede Adresse ab,
-die weder eine Datei noch eine andere Function trifft, und leitet sie an
-`api/not-found.js`. `/api/…` ist per Negativ-Lookahead ausgenommen: dort
-antwortet `api/[...path].js` mit `application/problem+json`, und diese Function
-würde der Auffang sonst überholen. Diese Function antwortet immer mit HTTP 404 und verhandelt
-den Rumpf: Markdown mit Linkliste für Agenten (`Accept: text/markdown`,
-`?mode=agent` oder bekannter Bot-User-Agent), sonst die gestaltete HTML-Seite.
-Die Erkennung liegt in `lib/agentenErkennung.js` (`middleware.js` liefert auf
-`/` Markdown nur auf ausdrückliches `Accept: text/markdown` oder `?mode=agent`,
-damit Such- und KI-Crawler die vollständige deutsche HTML-Startseite sehen).
+- `public/404.html` gibt es nicht mehr; `scripts/prerender.mjs` erzeugt `dist/404.html` aus der Konstante in `api/not-found.js`.
+- Neue Routen benötigen eine eigene Datei in `dist` (`check-prerender` erzwingt das), sonst liefert der Auffang-Rewrite 404 statt der Startseite.
 
-Zwei Folgen davon:
+### Partnerprogramm und Tender-Suche: vor Änderungen lesen
 
-- `public/404.html` gibt es nicht mehr. Die HTML-Fassung steht als Konstante in
-  `api/not-found.js`; `scripts/prerender.mjs` schreibt daraus beim Build
-  `dist/404.html`. Diese Datei greift, wenn der Auffang-Rewrite oder die
-  Function einmal fehlt — nicht bei einem Laufzeitfehler der Function, der
-  liefert 500.
-- Jeder 404 ist jetzt ein Function-Aufruf statt einer statischen Datei. Bei
-  diesem Traffic-Volumen unkritisch, bei einem Bot-Sturm auf geratene Adressen
-  im Blick behalten.
+- **`/partner`** nennt 20 % netto wiederkehrend, 60 Tage Zuordnung, 30 Tage Sperrfrist. Diese Zahlen stehen identisch in Numok und in der Meta-Beschreibung der Route in `src/routes.js` - bei Änderungen immer alle drei Stellen synchron halten.
+- **Die Tender-Suche auf der Landingpage ist entprellt (350 ms, `src/pages/LandingPage.jsx`).** Ohne Entprellung löst jeder Tastendruck Requests aus; da das Backend bis zu fünf KI-Kurzfassungen je Aufruf erzeugt, führt ein einzelnes Wort sonst zu 30 bis 50 Modellaufrufen und ins Ratelimit (`abort()` stoppt nur den Browser, nicht die Vercel Function und nicht das Backend).
 
-Neue Routen brauchen weiterhin eine eigene Datei im `dist` — `check-prerender`
-erzwingt das. Ohne sie liefert der Auffang-Rewrite jetzt 404 statt der
-Startseite.
+Preise werden auf der Website als Orientierung angezeigt. Ein Checkout wird erst nach vollständiger Stripe-Live-Konfiguration und Webhook-Abnahme freigeschaltet.
 
-## Partnerprogramm und Tender-Suche — bevor du hier etwas änderst
-
-Zwei Stellen dieser Website hängen an Entscheidungen, die im Backend-Repo dokumentiert sind
-(`docs/HANDOVER-2026-08-20.md`, Merkregeln 3 und 10). Kurz:
-
-- **`/partner`** nennt 20 % netto wiederkehrend, 60 Tage Zuordnung, 30 Tage Sperrfrist. Diese
-  Zahlen stehen identisch in Numok und zusätzlich in der Meta-Beschreibung der Route in
-  `src/routes.js`. Wer sie ändert, muss alle drei Stellen nachziehen — die Meta-Beschreibung
-  lief schon einmal auseinander und versprach im Suchergebnis andere Konditionen als die Seite.
-- **Die Tender-Suche auf der Landingpage ist entprellt** (350 ms, `src/pages/LandingPage.jsx`).
-  Ohne das feuert sie je Tastendruck, und weil das Backend pro Aufruf bis zu fünf KI-Kurzfassungen
-  erzeugt, bringt ein getipptes Wort 30–50 Modellaufrufe und läuft ins Ratelimit. `abort()`
-  genügt nicht: es stoppt nur den Browser, nicht die Vercel Function und nicht das Backend.
-
-Preise werden auf der Website als Orientierung angezeigt. Ein Checkout wird erst nach vollständiger Stripe-Live-Konfiguration und Webhook-Abnahme wieder freigeschaltet.
+</details>
 
 ---
 
-## Kontakt / Contact
+## Contact / Kontakt
 
-- Website: [ausschreibungsagenten.de](https://www.ausschreibungsagenten.de) · [tender-agents.com](https://www.tender-agents.com)
-- E-Mail: [hi@ausschreibungsagenten.de](mailto:hi@ausschreibungsagenten.de)
-- YouTube: [@ausschreibungsagenten](https://www.youtube.com/@ausschreibungsagenten)
-- X: [@wuebbe](https://x.com/wuebbe)
-- LinkedIn: [wuebbe](https://www.linkedin.com/in/wuebbe/)
+- **Website:** [ausschreibungsagenten.de](https://www.ausschreibungsagenten.de) · [tender-agents.com](https://www.tender-agents.com)
+- **E-Mail:** [hi@ausschreibungsagenten.de](mailto:hi@ausschreibungsagenten.de)
+- **YouTube:** [@ausschreibungsagenten](https://www.youtube.com/@ausschreibungsagenten)
+- **X:** [@wuebbe](https://x.com/wuebbe) · **LinkedIn:** [wuebbe](https://www.linkedin.com/in/wuebbe/)
 
-Betrieben von yawusa UG (haftungsbeschränkt), Berlin —
+Betrieben von **yawusa UG (haftungsbeschränkt)**, Berlin ·
 [Impressum](https://www.ausschreibungsagenten.de/impressum) ·
 [Datenschutz](https://www.ausschreibungsagenten.de/datenschutz)
 
-**Lizenz:** MIT, siehe [LICENSE](LICENSE). Die Lizenz deckt den Inhalt dieses
-Repositorys. Für die Nutzung des Dienstes gelten die
-[Nutzungsbedingungen](https://www.ausschreibungsagenten.de/agb).
+**License:** MIT, see [LICENSE](LICENSE). The license covers the contents of this repository; service usage is governed by the [Terms of Service](https://www.ausschreibungsagenten.de/agb).
