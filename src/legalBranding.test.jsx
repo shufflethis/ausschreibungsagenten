@@ -41,5 +41,7 @@ describe('Betreiberangaben', () => {
         privacy.unmount()
         const terms = renderPage(<AGB />)
         expect(terms.container).toHaveTextContent('Yawusa UG (haftungsbeschränkt)')
+        expect(terms.container).toHaveTextContent('Branchenexklusivität')
+        expect(terms.container).toHaveTextContent('Sicherheits- und Bewachungsdienstleistungen')
     })
 })

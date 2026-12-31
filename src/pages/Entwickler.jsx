@@ -81,6 +81,7 @@ export default function Entwickler() {
     const [signupEmail, setSignupEmail] = useState('')
     const [signupHoneypot, setSignupHoneypot] = useState('')
     const [signupStatus, setSignupStatus] = useState(null)
+    const [signupError, setSignupError] = useState('')
     const [signupKey, setSignupKey] = useState(null)
     const [signupSending, setSignupSending] = useState(false)
 
@@ -88,6 +89,7 @@ export default function Entwickler() {
         e.preventDefault()
         setSignupSending(true)
         setSignupStatus(null)
+        setSignupError('')
         setSignupKey(null)
         try {
             const res = await fetch('/api/signup', {
@@ -101,6 +103,9 @@ export default function Entwickler() {
                 setSignupStatus('success')
                 setSignupKey(data.api_key)
                 setSignupEmail('')
+            } else if (res.status === 403 && data.error) {
+                setSignupStatus('excluded')
+                setSignupError(data.error)
             } else if (res.status === 409) {
                 setSignupStatus('exists')
             } else if (res.status === 429) {
@@ -296,6 +301,11 @@ npx ausschreibungsagenten laender --json`}</pre>
                                     <pre style={codeStyle}>{signupKey}</pre>
                                 </div>
                             )}
+                            {signupStatus === 'excluded' && (
+                                <p className="form-status form-status--error" role="alert">
+                                    {signupError}
+                                </p>
+                            )}
                             {signupStatus === 'exists' && (
                                 <p className="form-status form-status--error" role="alert">
                                     Diese E-Mail ist bereits registriert. Bei Key-Verlust schreiben Sie an hi@ausschreibungsagenten.de.
@@ -311,6 +321,9 @@ npx ausschreibungsagenten laender --json`}</pre>
                                     Der Key konnte nicht erstellt werden. Bitte später erneut versuchen oder an hi@ausschreibungsagenten.de schreiben.
                                 </p>
                             )}
+                            <p className="field-hint" style={{ marginTop: '0.75rem' }}>
+                                Hinweis: Für Unternehmen im Bereich Sicherheits- und Bewachungsdienstleistungen (§ 34a GewO) besteht derzeit eine Branchenexklusivität (<Link to="/agb">AGB § 1</Link>).
+                            </p>
                         </form>
                     </div>
                 </div>

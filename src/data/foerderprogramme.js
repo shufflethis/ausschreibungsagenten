@@ -10,7 +10,7 @@ export const BRANCHEN = [
     { id: 'elektro', label: 'Elektro, SHK & Solar', sub: 'CPV 4531 / 4533 · Technik & PV', search: 'Elektro', cpv: ['45310000', '45330000'] },
     { id: 'architektur', label: 'Architektur & Ingenieure', sub: 'CPV 71 · Planung, Gutachten, TGA', search: 'Planungsleistungen', cpv: ['71000000'] },
     { id: 'beratung', label: 'Agentur, Marketing & Beratung', sub: 'CPV 79 · Kommunikation, Strategie', search: 'Beratung', cpv: ['79000000'] },
-    { id: 'facility', label: 'Reinigung, Sicherheit & Facility', sub: 'CPV 9091 / 7971 · Gebäudedienste', search: 'Gebäudereinigung', cpv: ['90910000', '79710000'] },
+    { id: 'facility', label: 'Reinigung & Facility Management', sub: 'CPV 9091 · Gebäudedienste', search: 'Gebäudereinigung', cpv: ['90910000'] },
     { id: 'industrie', label: 'Industrie, Logistik & Fertigung', sub: 'CPV 30–44 / 60 · Liefer- & Anlagenbau', search: 'Lieferung', cpv: ['30000000', '60000000'] },
 ]
 

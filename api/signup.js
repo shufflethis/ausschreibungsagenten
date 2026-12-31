@@ -1,5 +1,6 @@
 import { clean, validEmail, ZEITLIMIT_MS } from '../lib/eingaben.js'
 import { besucherKoepfe } from '../lib/backendProxy.js'
+import { EXKLUSIVITAET_CODE, pruefeBranchenExklusivitaet } from '../lib/branchenExklusivitaet.js'
 
 // Der Partner-Code kommt aus dem Cookie, nicht aus dem Body: der Body
 // wird vom Browser gestellt und waere frei waehlbar. Manipulierbar ist
@@ -44,6 +45,10 @@ export default async function handler(req, res) {
     const cleanEmail = clean(email, 320)
     if (!validEmail(cleanEmail)) {
         return res.status(400).json({ error: 'Bitte eine gültige E-Mail-Adresse angeben.' })
+    }
+    const exklusivHinweis = pruefeBranchenExklusivitaet({ email: cleanEmail })
+    if (exklusivHinweis) {
+        return res.status(403).json({ error: exklusivHinweis, code: EXKLUSIVITAET_CODE })
     }
 
     // Fehlt der Code, bleibt das Feld weg statt null zu senden - das

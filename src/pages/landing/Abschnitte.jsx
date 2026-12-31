@@ -530,7 +530,7 @@ export function Faq() {
     )
 }
 
-export function Kontakt({ formData, setFormData, invalidField, setInvalidField, formStatus, sending, handleSubmit }) {
+export function Kontakt({ formData, setFormData, invalidField, setInvalidField, formStatus, formError, sending, handleSubmit }) {
     return (
         <section className="section section--alt" id="kontakt">
             <div className="container">
@@ -643,7 +643,7 @@ export function Kontakt({ formData, setFormData, invalidField, setInvalidField, 
                         )}
                         {formStatus === 'error' && (
                             <div className="form-status form-status--error" role="alert">
-                                Es gab ein Problem beim Senden. Bitte versuchen Sie es erneut oder schreiben Sie an hi@ausschreibungsagenten.de.
+                                {formError || 'Es gab ein Problem beim Senden. Bitte versuchen Sie es erneut oder schreiben Sie an hi@ausschreibungsagenten.de.'}
                             </div>
                         )}
                     </form>
