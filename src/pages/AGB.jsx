@@ -8,15 +8,24 @@ export default function AGB() {
             <div className="container">
                 <Link to="/" className="back-link">← Zurück zur Startseite</Link>
                 <h1>Allgemeine Geschäftsbedingungen für Pilot- und Geschäftskunden</h1>
-                <p><strong>Stand: 16. Juli 2026</strong></p>
+                <p><strong>Stand: 31. Dezember 2026</strong></p>
 
-                <h2>§ 1 Anbieter, Geltungsbereich und Zielgruppe</h2>
+                <h2>§ 1 Anbieter, Geltungsbereich, Zielgruppe und Branchenexklusivität</h2>
                 <p>
                     Anbieter ist die Yawusa UG (haftungsbeschränkt), Schliemannstraße 23,
                     10437 Berlin. Diese Bedingungen gelten für die Website sowie individuell vereinbarte Pilot- und
                     Softwareleistungen von Ausschreibungsagenten.de. Das Angebot richtet sich ausschließlich an
                     Unternehmer, juristische Personen des öffentlichen Rechts und öffentlich-rechtliche Sondervermögen.
                     Abweichende Vereinbarungen im individuellen Angebot oder Vertrag gehen diesen AGB vor.
+                </p>
+                <p>
+                    <strong>Branchenexklusivität:</strong> Grundsätzlich können sich Unternehmen aller Branchen
+                    registrieren. Für ausgewählte Branchen vereinbart der Anbieter jedoch exklusive Partnerschaften.
+                    Für Unternehmen aus dem Bereich Sicherheits- und Bewachungsdienstleistungen (insbesondere
+                    Bewachungsgewerbe nach § 34a GewO, Objektschutz, Wach- und Werkschutz, Revier- sowie Geld- und
+                    Wertdienste) besteht derzeit eine Branchenexklusivität; eine Registrierung oder Nutzung durch
+                    weitere Unternehmen dieser Branche ist ausgeschlossen. Andere Branchen – einschließlich
+                    IT-Sicherheit und Cyber Security – bleiben davon unberührt.
                 </p>
 
                 <h2>§ 2 Leistungen und Pilotstatus</h2>

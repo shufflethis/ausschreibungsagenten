@@ -39,6 +39,7 @@ const formatCurrency = (value) => {
 export default function LandingPage() {
     const [formData, setFormData] = useState({ name: '', email: '', company: '', branche: '', message: '', website: '' })
     const [formStatus, setFormStatus] = useState(null)
+    const [formError, setFormError] = useState('')
     const [invalidField, setInvalidField] = useState(null)
     const [sending, setSending] = useState(false)
     const [tenderQuery, setTenderQuery] = useState('')
@@ -81,6 +82,7 @@ export default function LandingPage() {
         website: '',
     })
     const [profileStatus, setProfileStatus] = useState(null)
+    const [profileError, setProfileError] = useState('')
     const [profileSending, setProfileSending] = useState(false)
     const [profileResult, setProfileResult] = useState(null)
     const [zusatzOffen, setZusatzOffen] = useState(false)
@@ -544,6 +546,7 @@ export default function LandingPage() {
         setInvalidField(null)
         setSending(true)
         setFormStatus(null)
+        setFormError('')
         try {
             const res = await fetch('/api/contact', {
                 method: 'POST',
@@ -555,6 +558,8 @@ export default function LandingPage() {
                 setFormStatus('success')
                 setFormData({ name: '', email: '', company: '', branche: '', message: '', website: '' })
             } else {
+                const errData = await res.json().catch(() => ({}))
+                setFormError(errData.error || '')
                 setFormStatus('error')
             }
         } catch {
@@ -568,6 +573,7 @@ export default function LandingPage() {
         setInvalidField(null)
         setProfileSending(true)
         setProfileStatus(null)
+        setProfileError('')
         setProfileResult(null)
         const eingereicht = {
             company: profileData.company.trim(),
@@ -598,6 +604,8 @@ export default function LandingPage() {
                     website: '',
                 })
             } else {
+                const errData = await res.json().catch(() => ({}))
+                setProfileError(errData.error || '')
                 setProfileStatus('error')
             }
         } catch {
@@ -950,10 +958,12 @@ export default function LandingPage() {
                                     <button type="submit" className="btn btn--primary" disabled={profileSending}>
                                         {profileSending ? 'Profil wird gesendet...' : 'Kostenfreien Pilotzugang anfragen'}
                                     </button>
-                                    <p className="field-hint">In der Pilotphase 0 €, unverbindlich und ohne Zahlungsdaten.</p>
+                                    <p className="field-hint">
+                                        In der Pilotphase 0 €, unverbindlich und ohne Zahlungsdaten. Hinweis: Für Sicherheits- und Bewachungsdienstleistungen (§ 34a GewO) besteht derzeit eine Branchenexklusivität (<Link to="/agb">AGB § 1</Link>).
+                                    </p>
                                     {profileStatus === 'error' && (
                                         <p className="form-status form-status--error" role="alert">
-                                            Das Profil konnte nicht gesendet werden. Bitte nutzen Sie das Kontaktformular unten.
+                                            {profileError || 'Das Profil konnte nicht gesendet werden. Bitte nutzen Sie das Kontaktformular unten.'}
                                         </p>
                                     )}
                                 </form>
@@ -1002,7 +1012,7 @@ export default function LandingPage() {
             <Faq />
 
             {/* ===== CONTACT ===== */}
-            <Kontakt formData={formData} setFormData={setFormData} invalidField={invalidField} setInvalidField={setInvalidField} formStatus={formStatus} sending={sending} handleSubmit={handleSubmit} />
+            <Kontakt formData={formData} setFormData={setFormData} invalidField={invalidField} setInvalidField={setInvalidField} formStatus={formStatus} formError={formError} sending={sending} handleSubmit={handleSubmit} />
         </div>
     )
 }

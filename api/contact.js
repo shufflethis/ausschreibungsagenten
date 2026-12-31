@@ -1,4 +1,5 @@
 import { clean, formularLimitPruefen, fremdeHerkunft, slackText, validEmail, ZEITLIMIT_MS } from '../lib/eingaben.js'
+import { EXKLUSIVITAET_CODE, pruefeBranchenExklusivitaet } from '../lib/branchenExklusivitaet.js'
 
 function cleanHeader(value) {
     return String(value || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 160)
@@ -137,6 +138,10 @@ export default async function handler(req, res) {
     const message = clean(req.body?.message, 5000)
     if (!name || !validEmail(email) || !message) {
         return res.status(400).json({ error: 'Name, E-Mail und Nachricht sind erforderlich.' })
+    }
+    const exklusivHinweis = pruefeBranchenExklusivitaet({ email, company, industry: branche, message })
+    if (exklusivHinweis) {
+        return res.status(403).json({ error: exklusivHinweis, code: EXKLUSIVITAET_CODE })
     }
 
     const receivedAt = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin' })

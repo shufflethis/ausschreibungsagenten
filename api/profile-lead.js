@@ -1,4 +1,5 @@
 import { clean, formularLimitPruefen, fremdeHerkunft, slackText, validEmail, ZEITLIMIT_MS } from '../lib/eingaben.js'
+import { EXKLUSIVITAET_CODE, pruefeBranchenExklusivitaet } from '../lib/branchenExklusivitaet.js'
 
 async function notifyByEmail(lead) {
     const apiKey = process.env.RESEND_API_KEY
@@ -88,6 +89,10 @@ export default async function handler(req, res) {
     }
     if (!lead.company || !lead.services || !validEmail(lead.email)) {
         return res.status(400).json({ error: 'E-Mail, Unternehmen und Leistungen sind erforderlich.' })
+    }
+    const exklusivHinweis = pruefeBranchenExklusivitaet(lead)
+    if (exklusivHinweis) {
+        return res.status(403).json({ error: exklusivHinweis, code: EXKLUSIVITAET_CODE })
     }
 
     const deliveries = []
